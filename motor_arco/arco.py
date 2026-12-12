@@ -92,27 +92,30 @@ def arch_layer(illus, t0=0, interior=None):
     return shadow.resize((W, H), Image.LANCZOS)
 
 def fret(d, y, S=1, col=DARK):
-    h = 34; d.line((0, (y - 4) * S, W * S, (y - 4) * S), fill=col, width=3 * S)
-    d.line((0, (y + h + 4) * S, W * S, (y + h + 4) * S), fill=col, width=3 * S)
-    u = 34; x = 4
+    h = 36; lw = 4
+    d.line((0, (y - 6) * S, W * S, (y - 6) * S), fill=col, width=lw * S)
+    d.line((0, (y + h + 6) * S, W * S, (y + h + 6) * S), fill=col, width=lw * S)
+    u = 48; x = 8
     while x < W:
-        p = [(x, y + h), (x, y), (x + u - 6, y), (x + u - 6, y + h - 10), (x + 10, y + h - 10), (x + 10, y + 10), (x + u - 16, y + 10)]
-        d.line([(a * S, b * S) for a, b in p], fill=col, width=3 * S, joint='curve')
-        x += u + 4
+        p = [(x, y + h), (x, y), (x + u - 10, y), (x + u - 10, y + h - 14), (x + 12, y + h - 14), (x + 12, y + 12), (x + u - 22, y + 12)]
+        d.line([(a * S, b * S) for a, b in p], fill=col, width=lw * S, joint='curve')
+        x += u + 6
 
-def terra_layer(illus, panel=PANEL):
+def terra_layer(illus, panel=None):
+    # igual que los reels anteriores: ilustración directa sobre la terracota, sin panel
     S = 2
-    lay = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    d.rectangle((0, 300 * S, W * S, 1160 * S), fill=panel + (255,))
-    d.rectangle((0, 1160 * S, W * S, 1196 * S), fill=(196, 184, 170, 255))
+    lay = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
+    gl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); glow(gl, 540, 720, 520, (240, 172, 118), 1, 0.45)
+    lay.alpha_composite(gl.resize((W * S, H * S)))
+    d = ImageDraw.Draw(lay)
+    d.rectangle((0, 1166 * S, W * S, 1196 * S), fill=(120, 66, 40, 70))
     ill = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
     if illus: ILL[illus](ImageDraw.Draw(ill), S, ill)
-    clip = Image.new('L', ill.size, 0); ImageDraw.Draw(clip).rectangle((0, 300 * S, W * S, 1160 * S), fill=255)
+    clip = Image.new('L', ill.size, 0); ImageDraw.Draw(clip).rectangle((0, 330 * S, W * S, 1166 * S), fill=255)
     ill.putalpha(ImageChops.multiply(ill.split()[3], clip))
     lay.alpha_composite(ill)
     d = ImageDraw.Draw(lay)
-    d.rectangle((0, 254 * S, W * S, 300 * S), fill=(0, 0, 0, 0))
-    fret(d, 258, S); fret(d, 1202, S)
+    fret(d, 268, S); fret(d, 1206, S)
     return lay.resize((W, H), Image.LANCZOS)
 
 # ---------- ilustraciones (coordenadas a escala 1; S = supersampling) ----------
@@ -556,7 +559,7 @@ def ill_reyes_camino(d, S, img):
 ILL = {k[4:]: v for k, v in globals().items() if k.startswith('ill_')}
 
 # ---------- subtítulos karaoke ----------
-def chunks(words, maxc=30):
+def chunks(words, maxc=13):
     out, cur = [], []
     for i, w in enumerate(words):
         cur.append(i)
@@ -576,7 +579,7 @@ def wrap(ws, f, maxw):
     return lines
 
 def draw_sub(im, t, ws_all, y0, light=True):
-    d = ImageDraw.Draw(im); f = font(44)
+    d = ImageDraw.Draw(im); f = font(52)
     for ch in CHUNKS:
         if ch[0] not in ws_all: continue
         s, e = WORDS[ch[0]][1] - 0.05, WORDS[ch[-1]][2] + 0.35
@@ -591,7 +594,7 @@ def draw_sub(im, t, ws_all, y0, light=True):
                 col = (CREAM if light else INK) if said else (DIM if light else (128, 74, 46))
                 d.text((x, y), WORDS[j][0], font=f, fill=col + (255,), anchor='ls')
                 x += f.getlength(WORDS[j][0] + ' ')
-            y += 56
+            y += 64
 
 # ---------- render ----------
 def main(spec_path, out):
@@ -619,10 +622,10 @@ def main(spec_path, out):
                 glow(lay, cx, cy, 100, GOLD, 2, 0.5); g = ImageDraw.Draw(lay)
                 pts = [(cx + (R if k % 2 == 0 else R * 0.42) * math.sin(math.pi * k / 5), cy - (R if k % 2 == 0 else R * 0.42) * math.cos(math.pi * k / 5)) for k in range(10)]
                 g.polygon([(a * 2, b * 2) for a, b in pts], fill=GOLD)
-                im.alpha_composite(arch_layer(sc.get('illus'), interior=sc.get('interior')))
+                im.alpha_composite(arch_layer(sc.get('illus')))
                 im.alpha_composite(lay.resize((W, H), Image.LANCZOS))
             else:
-                im.alpha_composite(arch_layer(sc.get('illus'), interior=sc.get('interior')))
+                im.alpha_composite(arch_layer(sc.get('illus')))
         elif ty == 'terra':
             im.alpha_composite(terra_layer(sc.get('illus'), tuple(sc.get('panel', PANEL))))
         kicker(im, sp['kicker'], GOLD if ty.startswith('night') else DARK)
@@ -632,15 +635,17 @@ def main(spec_path, out):
             for ch in sc['motif'].upper():
                 d.text((x, 300), ch, font=fm, fill=GOLD + (255,), anchor='ls'); x += fm.getlength(ch) + 4
         if sc.get('title'):
-            tsz = sc.get('title_size', 72); n = len(sc['title']); y0 = (380 if n <= 2 else 330) + (40 if sc.get('motif') else 0)
+            n = len(sc['title']); tsz = 90 if n <= 2 else 66
+            while tsz > 56 and max(font(tsz).getlength(l.replace('*', '')) for l in sc['title']) > 900: tsz -= 2
+            y0 = (360 if n <= 2 else 330) + (36 if sc.get('motif') else 0)
             for k, line in enumerate(sc['title']): rich_line(d, 96, y0 + k * int(tsz * 1.3), line, tsz, CREAM)
         cache[i] = im; return im
     def frame(t):
         idx = max(i for i, sc in enumerate(sp['scenes']) if sc['start'] <= t)
         im = scene_base(idx).copy(); sc = sp['scenes'][idx]
         ws = set(range(len(WORDS)))
-        if sc['type'] == 'night_arch': draw_sub(im, t, ws, 1430)
-        elif sc['type'] == 'terra': draw_sub(im, t, ws, 1290, light=False)
+        if sc['type'] == 'night_arch': draw_sub(im, t, ws, 1420)
+        elif sc['type'] == 'terra': draw_sub(im, t, ws, 1312, light=False)
         elif sc['type'] == 'night_text':
             d = ImageDraw.Draw(im)
             for ln in sc['lines']:
@@ -660,10 +665,7 @@ def main(spec_path, out):
                     if ln.get('center'): d.text((540, ln['y']), ln['text'], font=f, fill=INK + (int(255 * a),), anchor='ms')
                     else: d.text((96, ln['y']), ln['text'], font=f, fill=INK + (int(255 * a),), anchor='ls')
         d = ImageDraw.Draw(im)
-        if t < 1.0: d.text((977, 548), sp['code'], font=font(50, w='SemiBold'), fill=GOLD + (255,), anchor='rs')
-        if t >= 3.0:
-            a = min(0.5, (t - 3) * 1.0)
-            d.text((W - 44, 120), sp['code'], font=font(30), fill=(255, 255, 255, int(255 * a)), anchor='ra')
+        if t < 1.0: d.text((1000, 585), sp['code'], font=font(50, w='SemiBold'), fill=GOLD + (255,), anchor='rs')
         # fundido entre escenas
         nxt = [s for s in sp['scenes'] if s['start'] > t]
         if idx > 0 and t - sc['start'] < 0.25:
