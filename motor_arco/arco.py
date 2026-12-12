@@ -64,6 +64,7 @@ def arch_mask(scale=1):
     s = scale
     d.ellipse(((cx - r) * s, ARCH_TOP * s, (cx + r) * s, (ARCH_TOP + 2 * r) * s), fill=255)
     d.rectangle((ARCH_X0 * s, cy * s, ARCH_X1 * s, ARCH_BOT * s), fill=255)
+    d.rectangle((0, ARCH_BOT * s, W * s, H * s), fill=0)
     return m
 
 def arch_layer(illus, t0=0, interior=None):
@@ -106,6 +107,8 @@ def terra_layer(illus, panel=PANEL):
     d.rectangle((0, 1160 * S, W * S, 1196 * S), fill=(196, 184, 170, 255))
     ill = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0))
     if illus: ILL[illus](ImageDraw.Draw(ill), S, ill)
+    clip = Image.new('L', ill.size, 0); ImageDraw.Draw(clip).rectangle((0, 300 * S, W * S, 1160 * S), fill=255)
+    ill.putalpha(ImageChops.multiply(ill.split()[3], clip))
     lay.alpha_composite(ill)
     d = ImageDraw.Draw(lay)
     d.rectangle((0, 254 * S, W * S, 300 * S), fill=(0, 0, 0, 0))
@@ -205,6 +208,351 @@ def ill_luces_dos(d, S, img):
     d = garland(d, S, img, 150, 930, 760, 120, 11)
     figure(d, S, 360, 1210, 380); figure(d, S, 720, 1210, 380)
 
+# ---------- ilustraciones de «Platón en Navidad» (N·02 a N·09) ----------
+def star5(d, S, cx, cy, R, col=GOLD, inner=0.42):
+    pts = [(cx + (R if k % 2 == 0 else R * inner) * math.sin(math.pi * k / 5), cy - (R if k % 2 == 0 else R * inner) * math.cos(math.pi * k / 5)) for k in range(10)]
+    d.polygon([(a * S, b * S) for a, b in pts], fill=col)
+def gstar(img, S, cx, cy, R, strength=0.55):
+    glow(img, cx, cy, R * 2.6, GOLD, S, strength); d = ImageDraw.Draw(img); star5(d, S, cx, cy, R); return d
+def floor(d, S, y, col=(120, 66, 40), x0=128, x1=952, y1=1332):
+    d.rectangle(P(S, x0, y, x1, y1), fill=col)
+def xtree(d, S, img, cx, top, h, w, inv=False, col=INK, bulbs=True, trunk=True):
+    tiers = 3
+    for k in range(tiers):
+        f0 = k / tiers; f1 = (k + 1.25) / tiers
+        ww = w * (0.45 + 0.55 * (k + 1) / tiers)
+        y0 = top + h * 0.85 * f0; y1 = top + h * 0.85 * min(1, f1)
+        if inv: y0, y1 = top + h - (y0 - top), top + h - (y1 - top)
+        d.polygon(P(S, cx, y0, cx + ww / 2, y1, cx - ww / 2, y1), fill=col)
+    if trunk:
+        if inv: d.rectangle(P(S, cx - w * 0.06, top, cx + w * 0.06, top + h * 0.15 + 4), fill=col)
+        else: d.rectangle(P(S, cx - w * 0.06, top + h * 0.85 - 4, cx + w * 0.06, top + h), fill=col)
+    if bulbs:
+        rr = random.Random(int(cx + top))
+        pts = []
+        for q in range(11):
+            fy = 0.18 + 0.64 * (q + rr.uniform(0, 1)) / 11; y = top + h * 0.85 * fy if not inv else top + h - h * 0.85 * fy
+            half = (w * (0.2 + 0.6 * fy)) / 2 * 0.8; x = cx + rr.uniform(-half, half); pts.append((x, y))
+        for x, y in pts: glow(img, x, y, 22, GOLD, S, 0.55)
+        d = ImageDraw.Draw(img)
+        for x, y in pts: d.ellipse(P(S, x - 8, y - 8, x + 8, y + 8), fill=GOLD)
+    return d
+def roots(d, S, x, y, length, up=True, col=INK, spread=1.0, depth=4, wdt=12, seed=1):
+    rr = random.Random(seed)
+    def br(x0, y0, ang, L, wd, k):
+        x1 = x0 + math.cos(ang) * L; y1 = y0 + math.sin(ang) * L
+        d.line(P(S, x0, y0, x1, y1), fill=col, width=max(2, int(wd)) * S)
+        if k > 0:
+            for da in (-0.45 * spread, 0.4 * spread):
+                br(x1, y1, ang + da + rr.uniform(-0.15, 0.15), L * 0.68, wd * 0.62, k - 1)
+    base = -math.pi / 2 if up else math.pi / 2
+    for a in (-0.35, 0, 0.35): br(x, y, base + a * spread, length * 0.45, wdt, depth)
+def cave(d, S, img, cx, base, w, h, col=(52, 30, 20), light=True):
+    d.ellipse(P(S, cx - w / 2 - 60, base - h - 70, cx + w / 2 + 60, base + h * 0.5), fill=(150, 92, 62))
+    d.rectangle(P(S, cx - w / 2 - 60, base, cx + w / 2 + 60, base + h), fill=(0, 0, 0, 0))
+    d.chord(P(S, cx - w / 2, base - h, cx + w / 2, base + h), 180, 360, fill=col)
+    if light:
+        glow(img, cx, base - h * 0.3, h * 0.55, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    return d
+def manger(d, S, cx, base, col=INK):
+    d.polygon(P(S, cx - 70, base - 60, cx + 70, base - 60, cx + 50, base - 10, cx - 50, base - 10), fill=col)
+    d.line(P(S, cx - 45, base - 10, cx - 60, base), fill=col, width=8 * S); d.line(P(S, cx + 45, base - 10, cx + 60, base), fill=col, width=8 * S)
+    d.ellipse(P(S, cx - 32, base - 84, cx + 32, base - 52), fill=CREAM)
+def scales(d, S, cx, top, tilt=0.0, col=INK, lw='', rw=''):
+    d.rectangle(P(S, cx - 8, top, cx + 8, top + 380), fill=col)
+    d.polygon(P(S, cx - 80, top + 380, cx + 80, top + 380, cx + 40, top + 340, cx - 40, top + 340), fill=col)
+    L = 230; dy = math.sin(tilt) * L
+    d.line(P(S, cx - L, top + dy, cx + L, top - dy), fill=col, width=10 * S)
+    for sx, yy, lab in ((cx - L, top + dy, lw), (cx + L, top - dy, rw)):
+        d.line(P(S, sx, yy, sx - 70, yy + 150), fill=col, width=4 * S); d.line(P(S, sx, yy, sx + 70, yy + 150), fill=col, width=4 * S)
+        d.chord(P(S, sx - 90, yy + 110, sx + 90, yy + 190), 0, 180, fill=col)
+        if lab: greek(d, S, sx, yy + 240, lab, 34)
+def crown(d, S, cx, cy, w=90, col=GOLD):
+    h = w * 0.55
+    d.polygon(P(S, cx - w / 2, cy + h / 2, cx + w / 2, cy + h / 2, cx + w / 2, cy - h / 2, cx + w / 4, cy, cx, cy - h / 2, cx - w / 4, cy, cx - w / 2, cy - h / 2), fill=col)
+def throne(d, S, cx, base, col=INK):
+    d.rectangle(P(S, cx - 110, base - 420, cx - 80, base), fill=col); d.rectangle(P(S, cx + 80, base - 420, cx + 110, base), fill=col)
+    d.rectangle(P(S, cx - 110, base - 200, cx + 110, base - 160), fill=col); d.rectangle(P(S, cx - 110, base - 430, cx + 110, base - 390), fill=col)
+    d.rectangle(P(S, cx - 110, base - 160, cx - 90, base), fill=col)
+def gift(d, S, cx, base, w=220, h=180, col=INK):
+    d.rectangle(P(S, cx - w / 2, base - h, cx + w / 2, base), fill=col)
+    d.rectangle(P(S, cx - w / 2 - 14, base - h - 40, cx + w / 2 + 14, base - h), fill=col)
+    d.rectangle(P(S, cx - 14, base - h - 40, cx + 14, base), fill=GOLD)
+    d.ellipse(P(S, cx - 70, base - h - 90, cx - 4, base - h - 40), outline=GOLD, width=12 * S)
+    d.ellipse(P(S, cx + 4, base - h - 90, cx + 70, base - h - 40), outline=GOLD, width=12 * S)
+def robe(d, S, x, base, h=340, col=INK, hat=False, kneel=False, staff=False, crown_=False, child=False):
+    if kneel:
+        d.polygon(P(S, x - 70, base, x + 80, base, x + 60, base - h * 0.45, x - 10, base - h * 0.62, x - 60, base - h * 0.4), fill=col)
+        d.ellipse(P(S, x - 10, base - h * 0.78, x + 50, base - h * 0.6), fill=col); return
+    w = h * 0.34
+    d.polygon(P(S, x - w * 0.62, base, x + w * 0.62, base, x + w * 0.32, base - h * 0.78, x - w * 0.32, base - h * 0.78), fill=col)
+    r = h * 0.11; d.ellipse(P(S, x - r, base - h, x + r, base - h + 2 * r), fill=col)
+    if hat: d.polygon(P(S, x - r * 1.1, base - h + r * 0.4, x + r * 1.1, base - h + r * 0.4, x, base - h - r * 1.8), fill=col)
+    if crown_: crown(d, S, x, base - h - r * 0.2, r * 2.2)
+    if staff:
+        d.line(P(S, x + w * 0.55, base, x + w * 0.55, base - h * 1.05), fill=col, width=8 * S)
+        d.arc(P(S, x + w * 0.55 - 40, base - h * 1.15, x + w * 0.55 + 10, base - h * 1.0), 180, 360, fill=col, width=8 * S)
+def fire(d, S, img, cx, base, s=1.0):
+    glow(img, cx, base - 60 * s, 140 * s, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    d.polygon(P(S, cx, base - 150 * s, cx + 50 * s, base - 40 * s, cx, base, cx - 50 * s, base - 40 * s), fill=GOLD)
+    d.polygon(P(S, cx, base - 90 * s, cx + 22 * s, base - 30 * s, cx, base - 6 * s, cx - 22 * s, base - 30 * s), fill=(250, 236, 200))
+    return d
+def altar(d, S, cx, base, col=INK):
+    d.rectangle(P(S, cx - 90, base - 180, cx + 90, base), fill=col); d.rectangle(P(S, cx - 115, base - 205, cx + 115, base - 180), fill=col)
+def column(d, S, x, top, base, w=70, col=INK):
+    d.rectangle(P(S, x - w / 2, top + 30, x + w / 2, base - 20), fill=col)
+    d.rectangle(P(S, x - w * 0.75, top, x + w * 0.75, top + 30), fill=col); d.rectangle(P(S, x - w * 0.75, base - 20, x + w * 0.75, base), fill=col)
+
+# N·02 árbol
+def ill_hombre_raiz(d, S, img):
+    floor(d, S, 1240); figure(d, S, 540, 1240, 380)
+    roots(d, S, 540, 870, 250, True, INK, 1.0, 4, 11, 3)
+def ill_planta_cielo(d, S, img):
+    figure(d, S, 540, 1150, 400); roots(d, S, 540, 760, 420, True, INK, 1.0, 4, 12, 5)
+    greek(d, S, 830, 560, 'ΦΥΤΟΝ', 50); greek(d, S, 830, 620, 'ΟΥΡΑΝΙΟΝ', 50)
+def ill_arbusto(d, S, img):
+    rr = random.Random(4)
+    for _ in range(26):
+        x = rr.uniform(330, 750); y = rr.uniform(760, 1060); r = rr.uniform(60, 110)
+        d.ellipse(P(S, x - r, y - r, x + r, y + r), fill=INK)
+    d.rectangle(P(S, 520, 1050, 560, 1160), fill=INK)
+    figure(d, S, 170, 1160, 300, (120, 74, 50)); greek(d, S, 540, 580, 'ΘΑΜΝΟΣ', 56)
+def ill_arbol_uno(d, S, img):
+    d = sun(d, S, img, 540, 430, 70, rays=False)
+    greek(d, S, 540, 432, 'ΕΝ', 54, INK)
+    roots(d, S, 540, 500, 520, False, INK, 1.1, 5, 16, 7)
+def ill_arbol_colgado(d, S, img):
+    d.line(P(S, 540, 560, 540, 700), fill=INK, width=6 * S)
+    d = xtree(d, S, img, 540, 700, 520, 470, inv=True)
+    floor(d, S, 1240)
+
+# N·03 belén
+def ill_cueva_belen(d, S, img):
+    floor(d, S, 1210)
+    d = cave(d, S, img, 540, 1210, 560, 420)
+    manger(d, S, 540, 1210); robe(d, S, 380, 1210, 260); robe(d, S, 700, 1210, 240, kneel=True)
+def ill_gruta(d, S, img):
+    d = cave(d, S, img, 540, 1160, 620, 520)
+    figure(d, S, 820, 1160, 320); greek(d, S, 540, 560, 'ΣΠΗΛΑΙΟΝ', 54)
+def ill_cueva_alma(d, S, img):
+    d = cave(d, S, img, 540, 1160, 560, 470, light=False)
+    figure(d, S, 540, 1160, 180, CREAM)
+    for k in range(3): d.ellipse(P(S, 600 + k * 14, 1010 + k * 26, 610 + k * 14, 1024 + k * 26), fill=(120, 180, 220))
+    greek(d, S, 540, 520, 'ΑΝΤΡΟΝ ΥΠΟΣΤΕΓΟΝ', 46)
+def ill_caverna(d, S, img):
+    d.rectangle(P(S, 0, 300, W, 1160), fill=(70, 46, 40))
+    d.rectangle(P(S, 80, 420, 560, 900), fill=(110, 74, 58))
+    for x in (200, 330, 460): figure(d, S, x, 880, 230, (40, 26, 22))
+    d = fire(d, S, img, 900, 1100, 1.2)
+    for x in (300, 470, 640): figure(d, S, x, 1160, 260); d.line(P(S, x - 70, 1080, x + 70, 1080), fill=GOLD, width=5 * S)
+    greek(d, S, 540, 360, 'ΣΠΗΛΑΙΟΝ', 46, CREAM)
+def ill_antro_ninfas(d, S, img):
+    d = cave(d, S, img, 540, 1160, 680, 540, light=False)
+    for x, col in ((380, CREAM), (700, GOLD)):
+        d.rounded_rectangle(P(S, x - 70, 860, x + 70, 1160), radius=60 * S, fill=col)
+    for x, y in ((380, 980), (700, 980)): figure(d, S, x, 1140, 150, INK)
+    greek(d, S, 540, 500, 'ΑΝΤΡΟΝ ΝΥΜΦΩΝ', 50)
+def ill_dios_baja(d, S, img):
+    floor(d, S, 1210); d = cave(d, S, img, 540, 1210, 560, 420, light=False)
+    d.line(P(S, 540, 660, 540, 1010), fill=GOLD, width=6 * S)
+    d = gstar(img, S, 540, 1050, 46, 0.8)
+
+# N·04 Papá Noel
+def ill_regalo(d, S, img):
+    floor(d, S, 1210); gift(d, S, 540, 1210, 280, 230)
+    d = xtree(d, S, img, 800, 860, 350, 230); gift(d, S, 290, 1210, 150, 120)
+def ill_comercio(d, S, img):
+    column(d, S, 760, 620, 1160); column(d, S, 900, 620, 1160)
+    d.polygon(P(S, 690, 620, 970, 620, 830, 540), fill=INK)
+    altar(d, S, 830, 1160); figure(d, S, 380, 1160, 360); amphora(d, S, 560, 1060, 150)
+    greek(d, S, 300, 560, 'ΕΜΠΟΡΙΚΗ', 54)
+def ill_balanza(d, S, img):
+    scales(d, S, 540, 620, 0.0, INK, 'ΘΕΟΙ', 'ΑΝΘΡΩΠΟΙ')
+def ill_anillo(d, S, img):
+    figure(d, S, 360, 1160, 400, (190, 150, 120))
+    glow(img, 720, 760, 120, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    d.ellipse(P(S, 640, 680, 800, 840), outline=GOLD, width=26 * S)
+    greek(d, S, 720, 980, 'ΓΥΓΗΣ', 56)
+def ill_fuente(d, S, img):
+    d.rectangle(P(S, 330, 1060, 750, 1160), fill=INK); d.rectangle(P(S, 520, 860, 560, 1060), fill=INK)
+    d.chord(P(S, 420, 780, 660, 940), 0, 180, fill=INK)
+    for k in range(-3, 4):
+        d.arc(P(S, 540 + k * 50 - 120, 700, 540 + k * 50 + 120, 1160), 200, 270 if k < 0 else 340, fill=GOLD, width=6 * S)
+    glow(img, 540, 760, 120, GOLD, S, 0.5); d = ImageDraw.Draw(img)
+    greek(d, S, 540, 560, 'ΑΓΑΘΟΝ', 56)
+
+# N·05 25 de diciembre
+def ill_sol_nace(d, S, img):
+    d = sun(d, S, img, 540, 1150, 120); floor(d, S, 1150, (90, 50, 30))
+def ill_calendario(d, S, img):
+    d.rectangle(P(S, 250, 470, 830, 1080), fill=(206, 186, 160)); d.rectangle(P(S, 250, 470, 830, 1080), outline=INK, width=6 * S)
+    for i in range(7):
+        for j in range(5):
+            x, y = 285 + i * 78, 540 + j * 100
+            d.rectangle(P(S, x, y, x + 60, y + 70), outline=DARK, width=3 * S)
+    d = sun(d, S, img, 285 + 3 * 78 + 30, 540 + 3 * 100 + 35, 30, rays=False)
+    greek(d, S, 540, 1120, 'ΗΛΙΟΣ ΑΝΙΚΗΤΟΣ', 46)
+def ill_solsticio(d, S, img):
+    d.line(P(S, 100, 1100, 980, 1100), fill=INK, width=8 * S)
+    for k, h in enumerate((560, 420, 300)):
+        col = GOLD if k == 2 else (150, 110, 90)
+        d.arc(P(S, 140, 1100 - h, 940, 1100 + h), 180, 360, fill=col, width=5 * S)
+    d = sun(d, S, img, 540, 800, 50, rays=False); figure(d, S, 540, 1100, 120)
+    greek(d, S, 540, 1150 - 0, '', 1); greek(d, S, 860, 420, 'ΤΡΟΠΑΙ', 50)
+def ill_medidas(d, S, img):
+    d = sun(d, S, img, 540, 720, 100)
+    for x in (300, 780):
+        d.line(P(S, x, 500, x, 950), fill=INK, width=6 * S)
+        for y in range(500, 951, 50): d.line(P(S, x - 20, y, x + 20, y), fill=INK, width=4 * S)
+    greek(d, S, 540, 1060, 'ΜΕΤΡΑ', 58)
+def ill_tiempo(d, S, img):
+    d.ellipse(P(S, 220, 480, 860, 1100), outline=INK, width=6 * S)
+    for k in range(12):
+        a = math.radians(k * 30); d.line(P(S, 540 + 300 * math.cos(a), 790 + 300 * math.sin(a), 540 + 330 * math.cos(a), 790 + 330 * math.sin(a)), fill=INK, width=6 * S)
+    d = sun(d, S, img, 540 + 318 * math.cos(-0.9), 790 + 318 * math.sin(-0.9), 40, rays=False)
+    greek(d, S, 540, 760, 'ΑΙΩΝ', 64); greek(d, S, 540, 840, 'ΧΡΟΝΟΣ', 40, (120, 74, 50))
+def ill_juliano(d, S, img):
+    d = sun(d, S, img, 760, 560, 90)
+    robe(d, S, 400, 1160, 420, crown_=True)
+    d.line(P(S, 430, 860, 560, 720), fill=INK, width=18 * S); d.line(P(S, 370, 860, 290, 720), fill=INK, width=18 * S)
+    greek(d, S, 760, 1060, 'ΒΑΣΙΛΕΥΣ ΗΛΙΟΣ', 44)
+
+# N·06 hijos de dioses
+def ill_madre_estrella(d, S, img):
+    floor(d, S, 1210); robe(d, S, 540, 1210, 420)
+    d.ellipse(P(S, 560, 900, 640, 960), fill=CREAM)
+def ill_apologia(d, S, img):
+    robe(d, S, 300, 1160, 380); robe(d, S, 700, 1160, 360, col=(120, 74, 50)); robe(d, S, 840, 1160, 330, col=(120, 74, 50))
+    d.rectangle(P(S, 360, 820, 470, 900), fill=CREAM); greek(d, S, 540, 560, 'ΑΠΟΛΟΓΙΑ', 56)
+def ill_danae(d, S, img):
+    rr = random.Random(2)
+    for _ in range(80):
+        x = rr.uniform(300, 780); y = rr.uniform(330, 900); d.ellipse(P(S, x - 5, y - 5, x + 5, y + 5), fill=GOLD)
+    glow(img, 540, 700, 220, GOLD, S, 0.35); d = ImageDraw.Draw(img)
+    robe(d, S, 540, 1160, 380); greek(d, S, 540, 1110 - 0, '', 1); greek(d, S, 200, 1060, 'ΔΑΝΑΗ', 48)
+def ill_heracles(d, S, img):
+    figure(d, S, 480, 1160, 430)
+    d.polygon(P(S, 560, 900, 600, 880, 760, 1150, 700, 1160), fill=INK)
+    d = sun(d, S, img, 800, 520, 60, rays=True); greek(d, S, 260, 560, 'ΗΡΑΚΛΗΣ', 50)
+def ill_edades(d, S, img):
+    labs = ['ΧΡΥΣΟΥΝ', 'ΑΡΓΥΡΟΥΝ', 'ΧΑΛΚΕΟΝ', 'ΗΡΩΕΣ', 'ΣΙΔΗΡΕΟΝ']
+    for k, lab in enumerate(labs):
+        y = 470 + k * 135; col = GOLD if lab == 'ΗΡΩΕΣ' else (196, 170, 140)
+        d.rectangle(P(S, 220 + k * 40, y, 860 - k * 40, y + 105), fill=col)
+        greek(d, S, 540, y + 55, lab, 42)
+def ill_heroe_eros(d, S, img):
+    greek(d, S, 540, 640, 'ΗΡΩΣ', 110); greek(d, S, 540, 900, 'ΕΡΩΣ', 110, (150, 82, 48))
+    d.line(P(S, 540, 710, 540, 820), fill=GOLD, width=8 * S)
+    d.polygon(P(S, 515, 800, 565, 800, 540, 835), fill=GOLD)
+def ill_apolo(d, S, img):
+    d = sun(d, S, img, 540, 560, 80); robe(d, S, 540, 1160, 420)
+    greek(d, S, 540, 1100 - 0, '', 1); greek(d, S, 840, 1060, 'ΑΠΟΛΛΩΝ', 44)
+
+# N·07 inocentes
+def ill_trono_vacio(d, S, img):
+    floor(d, S, 1240); throne(d, S, 540, 1240); crown(d, S, 540, 1020, 110)
+    glow(img, 540, 1020, 90, GOLD, S, 0.4)
+def ill_arquelao(d, S, img):
+    throne(d, S, 540, 1160); robe(d, S, 540, 1100, 380, crown_=True); greek(d, S, 540, 520, 'ΑΡΧΕΛΑΟΣ', 54)
+def ill_feliz(d, S, img):
+    robe(d, S, 300, 1160, 360); d.line(P(S, 340, 880, 520, 820), fill=INK, width=14 * S)
+    robe(d, S, 760, 1160, 380, crown_=True); greek(d, S, 540, 540, 'ΕΥΔΑΙΜΩΝ;', 54)
+def ill_peor(d, S, img):
+    scales(d, S, 540, 620, -0.28, INK, 'ΑΔΙΚΕΙΝ', 'ΑΔΙΚΕΙΣΘΑΙ')
+def ill_farao(d, S, img):
+    d.polygon(P(S, 560, 1160, 940, 1160, 750, 760), fill=(170, 120, 80)); robe(d, S, 330, 1160, 400, crown_=True)
+    for k in range(4): d.line(P(S, 80 + k * 260, 1130, 200 + k * 260, 1130), fill=(80, 110, 140), width=6 * S)
+    greek(d, S, 540, 520, 'ΦΑΡΑΩ', 56)
+def ill_ciego(d, S, img):
+    eye(d, S, 540, 760, 460); d.line(P(S, 300, 760, 780, 760), fill=INK, width=14 * S)
+    d.rectangle(P(S, 300, 660, 780, 758), fill=(236, 222, 202)); d.line(P(S, 310, 760, 770, 760), fill=INK, width=12 * S)
+    greek(d, S, 540, 1000, 'ΝΗΠΙΟΣ', 60)
+def ill_drama(d, S, img):
+    d.rectangle(P(S, 180, 440, 900, 1140), fill=INK)
+    d.rectangle(P(S, 220, 500, 860, 1100), fill=(196, 150, 110))
+    for x0, x1 in ((220, 360), (720, 860)): d.polygon(P(S, x0, 500, x1, 500, (x0 + x1) / 2 + (30 if x0 < 500 else -30), 1100), fill=(120, 40, 40))
+    for x in (440, 640): figure(d, S, x, 1100, 220)
+    greek(d, S, 540, 400, 'ΔΡΑΜΑ', 52)
+
+# N·08 estrella
+def ill_estrellas_letras(d, S, img):
+    rr = random.Random(11)
+    for ch, (x, y) in zip('ΑΣΤΗΡ', ((280, 760), (420, 700), (540, 780), (660, 700), (800, 760))):
+        greek(d, S, x, y, ch, 70, GOLD)
+    for _ in range(40):
+        x, y = rr.uniform(160, 920), rr.uniform(640, 1280); d.ellipse(P(S, x, y, x + 4, y + 4), fill=(230, 220, 200))
+def ill_letras(d, S, img):
+    d.rectangle(P(S, 0, 300, W, 1160), fill=(44, 52, 86))
+    pts = [(260, 520), (420, 640), (560, 560), (700, 700), (840, 600)]
+    d.line([(a * S, b * S) for a, b in pts], fill=(200, 190, 170), width=3 * S)
+    for x, y in pts: d = gstar(img, S, x, y, 20, 0.5)
+    greek(d, S, 540, 900, 'ΓΡΑΜΜΑΤΑ', 60, CREAM)
+def ill_senal(d, S, img):
+    for cx, r in ((470, 110), (600, 130), (720, 100)): d.ellipse(P(S, cx - r, 700 - r * 0.7, cx + r, 700 + r * 0.7), fill=(120, 110, 110))
+    d = gstar(img, S, 280, 480, 40)
+    greek(d, S, 600, 980, 'ΣΗΜΕΙΟΝ', 58)
+def ill_piedra(d, S, img):
+    glow(img, 540, 760, 260, GOLD, S, 0.7); d = ImageDraw.Draw(img)
+    d.polygon(P(S, 420, 640, 640, 610, 720, 760, 650, 900, 450, 920, 380, 790), fill=(70, 46, 40))
+    figure(d, S, 200, 1160, 300); greek(d, S, 540, 1050, 'ΛΙΘΟΣ ΔΙΑΠΥΡΟΣ', 46)
+def ill_alma_estrella(d, S, img):
+    d = gstar(img, S, 760, 470, 48); figure(d, S, 380, 1160, 380)
+    for k in range(10):
+        t0 = k / 10; t1 = t0 + 0.05
+        d.line(P(S, 380 + (760 - 380) * t0, 790 + (470 - 790) * t0, 380 + (760 - 380) * t1, 790 + (470 - 790) * t1), fill=GOLD, width=5 * S)
+    greek(d, S, 760, 1060, 'ΑΣΤΗΡ', 54)
+def ill_ia(d, S, img):
+    rr = random.Random(5)
+    for i in range(5):
+        for j in range(5):
+            x, y = 200 + i * 140, 400 + j * 140
+            d.rectangle(P(S, x, y, x + 120, y + 120), fill=(44, 52, 86))
+            star5(d, S, x + 60 + rr.uniform(-25, 25), y + 60 + rr.uniform(-25, 25), 16, (230, 220, 200))
+    d.rectangle(P(S, 200 + 2 * 140 - 6, 400 + 2 * 140 - 6, 200 + 2 * 140 + 126, 400 + 2 * 140 + 126), outline=GOLD, width=6 * S)
+def ill_pastores_magos(d, S, img):
+    floor(d, S, 1240); d = gstar(img, S, 540, 760, 50, 0.7)
+    robe(d, S, 230, 1240, 270, staff=True); robe(d, S, 360, 1240, 240, staff=True)
+    for x in (650, 760, 870): robe(d, S, x, 1240, 300, crown_=True)
+
+# N·09 Reyes
+def ill_magos_altar(d, S, img):
+    floor(d, S, 1240); altar(d, S, 760, 1240); d = fire(d, S, img, 760, 1035, 0.8)
+    for x in (260, 390, 520): robe(d, S, x, 1240, 320, hat=True)
+def ill_seneca(d, S, img):
+    column(d, S, 330, 560, 1160); column(d, S, 750, 560, 1160)
+    d.rectangle(P(S, 250, 520, 830, 560), fill=INK)
+    altar(d, S, 540, 1160); d = fire(d, S, img, 540, 955, 0.8); greek(d, S, 540, 470, 'ΠΛΑΤΩΝ', 48)
+def ill_persia(d, S, img):
+    d = fire(d, S, img, 540, 900, 1.3); altar(d, S, 540, 1160)
+    for x in (230, 850): robe(d, S, x, 1160, 380, hat=True)
+    greek(d, S, 540, 520, 'ΜΑΓΟΙ', 58)
+def ill_principe(d, S, img):
+    robe(d, S, 340, 1160, 420, hat=True); robe(d, S, 680, 1160, 250, crown_=True)
+    d = fire(d, S, img, 860, 1160, 0.7); greek(d, S, 540, 540, 'ΖΩΡΟΑΣΤΡΟΥ ΜΑΓΕΙΑ', 44)
+def ill_pitagoras(d, S, img):
+    robe(d, S, 320, 1160, 400, hat=True); robe(d, S, 700, 1160, 380)
+    d.polygon(P(S, 540, 600, 640, 780, 440, 780), outline=GOLD, width=6 * S)
+    greek(d, S, 540, 520, 'ΠΥΘΑΓΟΡΑΣ', 52)
+def ill_ejercito(d, S, img):
+    d = sun(d, S, img, 860, 560, 70)
+    for k, x in enumerate((160, 280, 400, 520)):
+        figure(d, S, x, 1160, 300); d.line(P(S, x + 40, 1160, x + 40, 760), fill=INK, width=6 * S)
+        d.polygon(P(S, x + 30, 770, x + 50, 770, x + 40, 730), fill=INK)
+    greek(d, S, 760, 1060, 'ΠΕΡΣΙΣ', 54)
+
+def ill_xtree(d, S, img):
+    floor(d, S, 1240); d = xtree(d, S, img, 540, 700, 540, 440); gift(d, S, 300, 1240, 120, 90); gift(d, S, 780, 1240, 140, 100)
+def ill_madre_nino(d, S, img):
+    floor(d, S, 1240); d = gstar(img, S, 760, 760, 34)
+    robe(d, S, 480, 1240, 420); d.ellipse(P(S, 500, 940, 590, 1000), fill=CREAM)
+def ill_estrella_belen(d, S, img):
+    floor(d, S, 1240, (60, 40, 40)); d = gstar(img, S, 540, 820, 90, 0.8)
+    for k in range(5): d.line(P(S, 540, 900, 540 + (k - 2) * 120, 1240), fill=(214, 178, 106, 120), width=3 * S)
+    d.polygon(P(S, 380, 1240, 380, 1150, 440, 1110, 500, 1150, 500, 1240), fill=INK)
+def ill_reyes_camino(d, S, img):
+    floor(d, S, 1240); d = gstar(img, S, 760, 760, 44, 0.7)
+    for x, h in ((260, 330), (400, 310), (540, 320)): robe(d, S, x, 1240, h, crown_=True)
+
 ILL = {k[4:]: v for k, v in globals().items() if k.startswith('ill_')}
 
 # ---------- subtítulos karaoke ----------
@@ -240,7 +588,7 @@ def draw_sub(im, t, ws_all, y0, light=True):
             x = 96
             for j in line:
                 said = t >= WORDS[j][1]
-                col = (CREAM if light else INK) if said else (DIM if light else (150, 96, 64))
+                col = (CREAM if light else INK) if said else (DIM if light else (128, 74, 46))
                 d.text((x, y), WORDS[j][0], font=f, fill=col + (255,), anchor='ls')
                 x += f.getlength(WORDS[j][0] + ' ')
             y += 56
@@ -260,9 +608,15 @@ def main(spec_path, out):
             if sc.get('star'):
                 d0 = ImageDraw.Draw(im)
                 lay = Image.new('RGBA', (W * 2, H * 2), (0, 0, 0, 0)); g = ImageDraw.Draw(lay)
-                garland(g, 2, lay, 150, 930, 560, 70, 13, 8)
-                cx, cy, R = 540, 520, 46
-                glow(lay, cx, cy, 120, GOLD, 2, 0.5); g = ImageDraw.Draw(lay)
+                rr = (ARCH_X1 - ARCH_X0) / 2 + 26; cxa, cya = 540, ARCH_TOP + (ARCH_X1 - ARCH_X0) / 2
+                wire = [(cxa + rr * math.cos(math.radians(a)), cya + rr * math.sin(math.radians(a))) for a in range(190, 351, 2)]
+                g.line([(a * 2, b * 2) for a, b in wire], fill=(40, 30, 24, 255), width=4)
+                bulbs = [(cxa + (rr + 12) * math.cos(math.radians(a)), cya + (rr + 12) * math.sin(math.radians(a))) for a in range(196, 345, 12) if abs(a - 270) > 9]
+                for bx, by in bulbs: glow(lay, bx, by, 26, GOLD, 2, 0.55)
+                g = ImageDraw.Draw(lay)
+                for bx, by in bulbs: g.ellipse(((bx - 8) * 2, (by - 8) * 2, (bx + 8) * 2, (by + 8) * 2), fill=GOLD)
+                cx, cy, R = 540, ARCH_TOP - 12, 40
+                glow(lay, cx, cy, 100, GOLD, 2, 0.5); g = ImageDraw.Draw(lay)
                 pts = [(cx + (R if k % 2 == 0 else R * 0.42) * math.sin(math.pi * k / 5), cy - (R if k % 2 == 0 else R * 0.42) * math.cos(math.pi * k / 5)) for k in range(10)]
                 g.polygon([(a * 2, b * 2) for a, b in pts], fill=GOLD)
                 im.alpha_composite(arch_layer(sc.get('illus'), interior=sc.get('interior')))
@@ -273,8 +627,13 @@ def main(spec_path, out):
             im.alpha_composite(terra_layer(sc.get('illus'), tuple(sc.get('panel', PANEL))))
         kicker(im, sp['kicker'], GOLD if ty.startswith('night') else DARK)
         d = ImageDraw.Draw(im)
+        if sc.get('motif'):
+            fm = font(40, w='SemiBold'); x = 96
+            for ch in sc['motif'].upper():
+                d.text((x, 300), ch, font=fm, fill=GOLD + (255,), anchor='ls'); x += fm.getlength(ch) + 4
         if sc.get('title'):
-            for k, line in enumerate(sc['title']): rich_line(d, 96, 380 + k * 96, line, 72, CREAM)
+            tsz = sc.get('title_size', 72); n = len(sc['title']); y0 = (380 if n <= 2 else 330) + (40 if sc.get('motif') else 0)
+            for k, line in enumerate(sc['title']): rich_line(d, 96, y0 + k * int(tsz * 1.3), line, tsz, CREAM)
         cache[i] = im; return im
     def frame(t):
         idx = max(i for i, sc in enumerate(sp['scenes']) if sc['start'] <= t)
@@ -286,17 +645,22 @@ def main(spec_path, out):
             d = ImageDraw.Draw(im)
             for ln in sc['lines']:
                 a = min(1, max(0, (t - ln['t']) / 0.35))
-                if a > 0: rich_line(d, 540, ln['y'], ln['text'], ln.get('size', 76), CREAM, center=True, alpha=int(255 * a))
+                if a > 0:
+                    sz = ln.get('size', 76)
+                    while sz > 40 and font(sz).getlength(ln['text'].replace('*', '')) > 930: sz -= 2
+                    rich_line(d, 540, ln['y'], ln['text'], sz, CREAM, center=True, alpha=int(255 * a))
         elif sc['type'] == 'closing':
             d = ImageDraw.Draw(im)
             for ln in sc['lines']:
                 a = min(1, max(0, (t - ln['t']) / 0.35))
                 if a > 0:
-                    f = font(ln['size'], ln.get('it', False))
+                    sz = ln['size']
+                    while sz > 36 and font(sz, ln.get('it', False)).getlength(ln['text']) > 900: sz -= 2
+                    f = font(sz, ln.get('it', False))
                     if ln.get('center'): d.text((540, ln['y']), ln['text'], font=f, fill=INK + (int(255 * a),), anchor='ms')
                     else: d.text((96, ln['y']), ln['text'], font=f, fill=INK + (int(255 * a),), anchor='ls')
         d = ImageDraw.Draw(im)
-        if t < 1.0: d.text((977, 586), sp['code'], font=font(50, w='SemiBold'), fill=GOLD + (255,), anchor='rs')
+        if t < 1.0: d.text((977, 548), sp['code'], font=font(50, w='SemiBold'), fill=GOLD + (255,), anchor='rs')
         if t >= 3.0:
             a = min(0.5, (t - 3) * 1.0)
             d.text((W - 44, 120), sp['code'], font=font(30), fill=(255, 255, 255, int(255 * a)), anchor='ra')
@@ -306,6 +670,12 @@ def main(spec_path, out):
             prev = frame_cache.get('last')
         return im
     frame_cache = {}
+    import os
+    if os.environ.get('STILLS'):
+        ims = [frame(float(t)).convert('RGB').resize((360, 640)) for t in os.environ['STILLS'].split(',')]
+        sheet = Image.new('RGB', (360 * min(6, len(ims)), 640 * ((len(ims) + 5) // 6)))
+        for k, im in enumerate(ims): sheet.paste(im, ((k % 6) * 360, (k // 6) * 640))
+        sheet.save(out); return
     n = int(dur * FPS)
     p = subprocess.Popen(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                           '-i', sp['audio'], '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
