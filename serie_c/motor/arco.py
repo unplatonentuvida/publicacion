@@ -623,6 +623,58 @@ def ill_concilio(d, S, img):
 def ill_cura(d, S, img):
     scales(d, S, 540, 620, 0.25, INK, 'ΤΙΜΩΡΙΑ', 'ΙΑΣΙΣ')
 
+# C·23 Agustín parte 3
+def ill_agustin_libro(d, S, img):
+    glow(img, 700, 760, 200, GOLD, S, 0.5); d = ImageDraw.Draw(img)
+    robe(d, S, 360, 1160, 420, hat=True)
+    d.polygon(P(S, 560, 900, 700, 860, 840, 900, 840, 1000, 700, 960, 560, 1000), fill=CREAM)
+    d.line(P(S, 700, 860, 700, 960), fill=INK, width=4 * S)
+def ill_logos_luz(d, S, img):
+    d = sun(d, S, img, 540, 720, 110); greek(d, S, 540, 1020, 'ΛΟΓΟΣ', 72)
+def ill_falta_frase(d, S, img):
+    d.rectangle(P(S, 220, 480, 860, 1100), fill=(236, 222, 202)); d.rectangle(P(S, 220, 480, 860, 1100), outline=INK, width=6 * S)
+    for k in range(9):
+        y = 540 + k * 60
+        if k == 5: d.rectangle(P(S, 270, y - 18, 810, y + 18), outline=GOLD, width=5 * S)
+        else: d.line(P(S, 270, y, 810, y), fill=DARK, width=5 * S)
+    greek(d, S, 540, 1040, 'Ο ΛΟΓΟΣ ΣΑΡΞ', 46, INK)
+def ill_cruz_simple(d, S, img):
+    floor(d, S, 1200); stake(d, S, 540, 1200, 560)
+def ill_alma_sube(d, S, img):
+    glow(img, 540, 450, 160, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    figure(d, S, 540, 1160, 300)
+    for k in range(4): figure(d, S, 540, 820 - k * 90, 110 - k * 15, (236, 222, 202, 200 - k * 40))
+def ill_sube_baja(d, S, img):
+    d.line(P(S, 380, 1100, 380, 560), fill=CREAM, width=10 * S); d.polygon(P(S, 350, 580, 410, 580, 380, 520), fill=CREAM)
+    d.line(P(S, 700, 520, 700, 1060), fill=GOLD, width=10 * S); d.polygon(P(S, 670, 1040, 730, 1040, 700, 1100), fill=GOLD)
+    greek(d, S, 380, 1160, 'ΑΝΟΔΟΣ', 44, CREAM); greek(d, S, 700, 470, 'ΚΑΘΟΔΟΣ', 44, GOLD)
+# C·24 daimon
+def ill_daimon_arco(d, S, img):
+    floor(d, S, 1240); figure(d, S, 460, 1240, 380)
+    glow(img, 680, 820, 110, (240, 230, 210), S, 0.8); d = ImageDraw.Draw(img)
+    d.ellipse(P(S, 650, 790, 710, 850), fill=CREAM)
+def ill_voz_freno(d, S, img):
+    robe(d, S, 420, 1160, 420)
+    for k in range(3): d.arc(P(S, 560 + k * 50, 700 - k * 40, 680 + k * 70, 860 + k * 40), -60, 60, fill=CREAM, width=8 * S)
+    d.rectangle(P(S, 780, 1000, 900, 1040), fill=(120, 40, 40)); greek(d, S, 540, 520, 'ΔΑΙΜΟΝΙΟΝ', 54)
+def ill_eleccion(d, S, img):
+    for k, x in enumerate((240, 420, 600, 780)):
+        figure(d, S, x, 1160, 260, INK)
+        glow(img, x + 40, 840, 40, GOLD, S, 0.6)
+    d = ImageDraw.Draw(img); robe(d, S, 540, 700, 180, col=(120, 74, 50)); greek(d, S, 540, 470, 'ΛΑΧΕΣΙΣ', 54)
+def ill_guia_juez(d, S, img):
+    throne(d, S, 780, 1160); robe(d, S, 780, 1100, 340)
+    figure(d, S, 360, 1160, 260, CREAM); glow(img, 470, 900, 50, (240, 230, 210), S, 0.8)
+    d = ImageDraw.Draw(img); d.ellipse(P(S, 450, 880, 490, 920), fill=CREAM)
+def ill_ninos_angel(d, S, img):
+    floor(d, S, 1200)
+    for x in (380, 520, 660): figure(d, S, x, 1200, 200)
+    glow(img, 540, 620, 140, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    d.polygon(P(S, 540, 560, 420, 700, 540, 660, 660, 700), fill=CREAM)
+def ill_dos_nombres(d, S, img):
+    greek(d, S, 540, 680, 'ΔΑΙΜΩΝ', 100); greek(d, S, 540, 920, 'ΑΓΓΕΛΟΣ', 100, (150, 82, 48))
+    d.line(P(S, 540, 740, 540, 840), fill=GOLD, width=8 * S); d.polygon(P(S, 515, 825, 565, 825, 540, 860), fill=GOLD)
+
 ILL = {k[4:]: v for k, v in globals().items() if k.startswith('ill_')}
 
 # ---------- subtítulos karaoke ----------

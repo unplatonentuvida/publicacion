@@ -10,6 +10,14 @@ R = {
    sc=[('terra','Está al final','socrates_copa'),('terra','Cuando morimos,','juez_tres'),('terra','Los que vivieron','morada_pura'),('terra','Los incurables,','tartaro'),('terra','Y en medio,','lago_almas'),('terra','Mil seiscientos','concilio')],
    key=[('Un castigo que se acaba','Un castigo que'),('no es venganza.','no es venganza.'),('Es una *cura*.','Es una cura.')], keystart='Un castigo que',
    q=['¿Un castigo sirve para vengarse', 'o para curar?'], q2='o para curar?'),
+'c23': dict(code='C·23', title=['San Agustín lo encontró', 'todo en Platón.', 'Todo menos una *frase*.'], ts=66, open='agustin_libro', pause='Platón te enseñaba',
+   sc=[('terra','En los libros','logos_luz'),('terra','Lo cuenta','agustin_libro'),('terra','Pero buscó','falta_frase'),('terra','Tampoco que','cruz_simple'),('terra','Para un platónico,','alma_sube')],
+   key=[('Platón te enseñaba a subir.','Platón te enseñaba'),('El cristianismo dijo','El cristianismo'),('que Dios *bajó*.','que Dios bajó.')], keystart='Platón te enseñaba',
+   q=['¿Qué es más difícil de creer:', 'que el alma suba o que Dios baje?'], q2='que el alma'),
+ 'c24': dict(code='C·24', title=['Tu ángel de la guarda', 'es griego.', 'Se llamaba *daimon*.'], ts=66, open='daimon_arco', pause='Los cristianos le',
+   sc=[('terra','Sócrates decía','voz_freno'),('terra','En la República,','eleccion'),('terra','Y en el Fedón,','guia_juez'),('terra','Jesús dijo','ninos_angel')],
+   key=[('Los cristianos le cambiaron','Los cristianos le'),('el nombre al daimon.','el nombre al'),('La *función*, no.','La función,')], keystart='Los cristianos le',
+   q=['¿Esa voz que te frena es tuya,', 'o viene de fuera?'], q2='o viene'),
 }
 reel = sys.argv[1]; r = R[reel]; d = f'/tmp/cser/{reel}'
 raw = json.load(open(f'{d}/raw.json')); toks = [w['text'] for w in raw]
