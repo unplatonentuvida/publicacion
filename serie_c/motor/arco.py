@@ -675,6 +675,168 @@ def ill_dos_nombres(d, S, img):
     greek(d, S, 540, 680, 'ΔΑΙΜΩΝ', 100); greek(d, S, 540, 920, 'ΑΓΓΕΛΟΣ', 100, (150, 82, 48))
     d.line(P(S, 540, 740, 540, 840), fill=GOLD, width=8 * S); d.polygon(P(S, 515, 825, 565, 825, 540, 860), fill=GOLD)
 
+# C·25 asemejarse a Dios
+def ill_monte_sermon(d, S, img):
+    glow(img, 540, 760, 260, GOLD, S, 0.5); d = ImageDraw.Draw(img)
+    hill(d, S, 1120); robe(d, S, 540, 1000, 330, col=CREAM)
+    for x in (230, 340, 740, 850): robe(d, S, x, 1220, 220)
+def ill_huir_mundo(d, S, img):
+    glow(img, 540, 520, 200, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    floor(d, S, 1200); figure(d, S, 540, 1200, 300)
+    for k in range(4): d.line(P(S, 540, 860 - k * 70, 540, 820 - k * 70), fill=CREAM, width=8 * S)
+    greek(d, S, 540, 470, 'ΦΥΓΗ', 64)
+def ill_semejanza(d, S, img):
+    glow(img, 720, 860, 200, GOLD, S, 0.7); d = ImageDraw.Draw(img)
+    figure(d, S, 360, 1160, 320); figure(d, S, 720, 1160, 320, GOLD)
+    greek(d, S, 540, 520, 'ΟΜΟΙΩΣΙΣ ΘΕΩ', 52)
+def ill_theosis(d, S, img):
+    glow(img, 540, 620, 180, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    for x in (300, 540, 780): robe(d, S, x, 1160, 340, hat=True)
+    greek(d, S, 540, 520, 'ΘΕΩΣΙΣ', 64)
+def ill_atanasio(d, S, img):
+    d.line(P(S, 540, 520, 540, 760), fill=GOLD, width=10 * S); d.polygon(P(S, 510, 740, 570, 740, 540, 790), fill=GOLD)
+    d.line(P(S, 540, 1000, 540, 820), fill=CREAM, width=10 * S); d.polygon(P(S, 510, 840, 570, 840, 540, 790), fill=CREAM)
+    figure(d, S, 540, 1160, 150); greek(d, S, 540, 470, 'ΘΕΟΣ', 52, GOLD); greek(d, S, 540, 1210, 'ΑΝΘΡΩΠΟΣ', 44, CREAM)
+# C·26 cuerpo de muerte
+def ill_alma_carcel(d, S, img):
+    glow(img, 540, 880, 150, (240, 230, 210), S, 0.8); d = ImageDraw.Draw(img)
+    floor(d, S, 1240); figure(d, S, 540, 1240, 300, CREAM)
+    for x in range(300, 800, 80): d.rectangle(P(S, x, 560, x + 18, 1240), fill=INK)
+    d.rectangle(P(S, 290, 540, 800, 570), fill=INK)
+def ill_soma_sema(d, S, img):
+    greek(d, S, 540, 660, 'ΣΩΜΑ', 120); greek(d, S, 540, 960, 'ΣΗΜΑ', 120, (150, 82, 48))
+    d.text((540 * S, 810 * S), '=', font=font(90 * S), fill=GOLD, anchor='mm')
+def ill_alma_suelta(d, S, img):
+    glow(img, 600, 600, 120, (240, 230, 210), S, 0.8); d = ImageDraw.Draw(img)
+    robe(d, S, 460, 1160, 400); figure(d, S, 620, 720, 150, CREAM)
+    greek(d, S, 540, 470, 'ΦΑΙΔΩΝ', 56)
+def ill_barro_aliento(d, S, img):
+    d.ellipse(P(S, 300, 1060, 780, 1180), fill=(110, 62, 40)); figure(d, S, 540, 1110, 340, (110, 62, 40))
+    for k in range(3): d.arc(P(S, 600 + k * 30, 640 - k * 30, 800 + k * 60, 760 + k * 30), 160, 250, fill=CREAM, width=8 * S)
+def ill_pablo_griego(d, S, img):
+    robe(d, S, 400, 1160, 420, staff=True)
+    d.rectangle(P(S, 600, 760, 860, 980), fill=CREAM); d.rectangle(P(S, 600, 760, 860, 980), outline=INK, width=6 * S)
+    for k in range(5): d.line(P(S, 630, 800 + k * 36, 830, 800 + k * 36), fill=DARK, width=4 * S)
+    greek(d, S, 540, 520, 'ΠΑΥΛΟΣ', 58)
+# C·27 Juicio Final
+def ill_juicio_arco(d, S, img):
+    glow(img, 540, 800, 220, GOLD, S, 0.5); d = ImageDraw.Draw(img)
+    throne(d, S, 540, 1160); robe(d, S, 540, 1100, 360)
+    figure(d, S, 300, 1220, 220, CREAM); figure(d, S, 780, 1220, 220, CREAM)
+def ill_juzgados_vestidos(d, S, img):
+    throne(d, S, 780, 1160); robe(d, S, 780, 1100, 340)
+    robe(d, S, 330, 1160, 400, col=(150, 82, 48), crown_=True)
+    greek(d, S, 540, 470, 'ΖΩΝΤΕΣ', 56)
+def ill_jueces_engano(d, S, img):
+    eye(d, S, 540, 600, 300)
+    robe(d, S, 340, 1160, 320, col=GOLD); robe(d, S, 540, 1160, 320, col=(150, 82, 48)); robe(d, S, 740, 1160, 320, col=(120, 74, 50))
+def ill_zeus_reglas(d, S, img):
+    glow(img, 540, 620, 200, GOLD, S, 0.5); d = ImageDraw.Draw(img)
+    robe(d, S, 540, 1160, 440, crown_=True)
+    d.polygon(P(S, 700, 560, 650, 700, 690, 700, 640, 840, 760, 660, 715, 660, 750, 560), fill=GOLD)
+    greek(d, S, 540, 470, 'ΖΕΥΣ', 58)
+def ill_alma_cicatrices(d, S, img):
+    glow(img, 540, 860, 200, (240, 230, 210), S, 0.7); d = ImageDraw.Draw(img)
+    figure(d, S, 540, 1160, 400, CREAM)
+    for (x0, y0, x1, y1) in ((500, 900, 580, 860), (480, 1000, 560, 1050), (520, 1080, 600, 1040)): d.line(P(S, x0, y0, x1, y1), fill=(150, 40, 40), width=7 * S)
+    greek(d, S, 540, 520, 'ΨΥΧΗ ΓΥΜΝΗ', 52)
+def ill_trono_apocalipsis(d, S, img):
+    glow(img, 540, 640, 240, GOLD, S, 0.7); d = ImageDraw.Draw(img)
+    throne(d, S, 540, 960, GOLD)
+    for x, h in ((200, 220), (320, 160), (440, 220), (640, 160), (760, 220), (880, 160)): figure(d, S, x, 1200, h)
+# C·28 por qué creó Dios
+def ill_demiurgo(d, S, img):
+    glow(img, 540, 860, 200, GOLD, S, 0.7); d = ImageDraw.Draw(img)
+    d.ellipse(P(S, 420, 760, 660, 1000), fill=(60, 86, 116)); d.ellipse(P(S, 420, 760, 660, 1000), outline=GOLD, width=6 * S)
+    for k in (-1, 1): d.line(P(S, 540 + k * 220, 1150, 540 + k * 130, 960), fill=CREAM, width=20 * S)
+def ill_genesis(d, S, img):
+    d = sun(d, S, img, 540, 640, 80)
+    d.rectangle(P(S, 0, 900, W, 1332), fill=(60, 86, 116)); d.ellipse(P(S, 300, 860, 780, 960), fill=(110, 62, 40))
+def ill_timeo_bueno(d, S, img):
+    d = sun(d, S, img, 540, 680, 110); greek(d, S, 540, 950, 'ΑΓΑΘΟΣ', 66); greek(d, S, 540, 1040, 'ΑΦΘΟΝΟΣ', 52, INK)
+def ill_semejante_mundo(d, S, img):
+    glow(img, 540, 580, 140, GOLD, S, 0.7); d = ImageDraw.Draw(img)
+    d.ellipse(P(S, 490, 530, 590, 630), fill=GOLD)
+    for x, y, r in ((300, 900, 40), (450, 980, 30), (620, 960, 36), (780, 880, 44), (540, 1100, 28)):
+        glow(img, x, y, r * 2, GOLD, S, 0.4); d = ImageDraw.Draw(img); d.ellipse(P(S, x - r, y - r, x + r, y + r), fill=(236, 200, 140))
+    greek(d, S, 540, 470, 'ΕΙΚΩΝ', 56)
+def ill_teologos(d, S, img):
+    for x in (300, 540, 780): robe(d, S, x, 1160, 380, hat=True)
+    d.rectangle(P(S, 420, 560, 660, 700), fill=CREAM); greek(d, S, 540, 630, 'ΑΓΑΘΟΤΗΣ', 40, INK)
+def ill_desborda(d, S, img):
+    d.polygon(P(S, 400, 620, 680, 620, 640, 860, 440, 860), fill=GOLD)
+    for x in (430, 540, 650): d.line(P(S, x, 620, x + (x - 540) * 0.6, 1100), fill=(236, 200, 140), width=14 * S)
+# C·29 más allá del ser
+def ill_dios_mas_alla(d, S, img):
+    glow(img, 540, 620, 260, (250, 240, 220), S, 0.9); d = ImageDraw.Draw(img)
+    floor(d, S, 1220); figure(d, S, 540, 1220, 260)
+def ill_dionisio(d, S, img):
+    robe(d, S, 400, 1160, 420, hat=True); robe(d, S, 720, 1160, 300, col=(120, 74, 50), staff=True)
+    greek(d, S, 540, 470, 'ΔΙΟΝΥΣΙΟΣ', 56)
+def ill_bien_sol(d, S, img):
+    d = sun(d, S, img, 540, 640, 110)
+    greek(d, S, 540, 920, 'ΕΠΕΚΕΙΝΑ', 62); greek(d, S, 540, 1010, 'ΤΗΣ ΟΥΣΙΑΣ', 56)
+def ill_uno(d, S, img):
+    glow(img, 540, 720, 240, GOLD, S, 0.8); d = ImageDraw.Draw(img)
+    d.ellipse(P(S, 470, 650, 610, 790), fill=(250, 236, 200)); greek(d, S, 540, 1040, 'ΤΟ ΕΝ', 80)
+def ill_teologia_negativa(d, S, img):
+    for k, w in enumerate(('ΟΥ', 'ΟΥ', 'ΟΥ')):
+        greek(d, S, 540, 560 + k * 150, w, 90, (120, 74, 50))
+        d.line(P(S, 440, 560 + k * 150, 640, 560 + k * 150), fill=GOLD, width=8 * S)
+    greek(d, S, 540, 1040, 'ΑΠΟΦΑΣΙΣ', 56)
+# C·30 Celso
+def ill_celso(d, S, img):
+    robe(d, S, 380, 1160, 420)
+    d.line(P(S, 450, 880, 640, 760), fill=INK, width=14 * S); d.ellipse(P(S, 630, 740, 680, 790), fill=INK)
+    figure(d, S, 780, 1160, 240, CREAM)
+def ill_celso_escribe(d, S, img):
+    robe(d, S, 360, 1160, 400)
+    d.rectangle(P(S, 560, 760, 860, 960), fill=CREAM); d.rectangle(P(S, 560, 760, 860, 960), outline=INK, width=6 * S)
+    for k in range(5): d.line(P(S, 590, 795 + k * 34, 830, 795 + k * 34), fill=DARK, width=4 * S)
+    greek(d, S, 540, 520, 'ΑΛΗΘΗΣ ΛΟΓΟΣ', 52)
+def ill_camello(d, S, img):
+    d.ellipse(P(S, 640, 480, 700, 640), outline=GOLD, width=10 * S); d.rectangle(P(S, 664, 640, 676, 860), fill=GOLD)
+    d.ellipse(P(S, 260, 900, 520, 1060), fill=INK); d.ellipse(P(S, 330, 860, 430, 960), fill=INK)
+    d.rectangle(P(S, 500, 860, 540, 960), fill=INK); d.ellipse(P(S, 500, 830, 580, 880), fill=INK)
+    for x in (290, 340, 440, 490): d.rectangle(P(S, x, 1040, x + 20, 1180), fill=INK)
+def ill_origenes(d, S, img):
+    glow(img, 540, 760, 180, GOLD, S, 0.5); d = ImageDraw.Draw(img)
+    robe(d, S, 540, 1160, 430, hat=True)
+    for k in range(4): d.rectangle(P(S, 180 + k * 40, 820, 210 + k * 40, 1160), fill=(120, 74, 50))
+    greek(d, S, 540, 470, 'ΩΡΙΓΕΝΗΣ', 56)
+def ill_pocos_todos(d, S, img):
+    glow(img, 300, 820, 120, GOLD, S, 0.5); glow(img, 780, 820, 220, GOLD, S, 0.5); d = ImageDraw.Draw(img)
+    for x in (260, 340): figure(d, S, x, 1160, 220)
+    for x in (620, 700, 780, 860, 940, 660, 820): figure(d, S, x, 1160 if x not in (660, 820) else 1220, 200)
+    d.line(P(S, 540, 560, 540, 1220), fill=DARK, width=6 * S)
+# C·31 Trinidad
+def ill_tres_luces(d, S, img):
+    for x, y in ((540, 800), (420, 1010), (660, 1010)): glow(img, x, y, 110, GOLD, S, 0.7)
+    d = ImageDraw.Draw(img)
+    for x, y in ((540, 800), (420, 1010), (660, 1010)): d.ellipse(P(S, x - 45, y - 45, x + 45, y + 45), fill=(250, 236, 200))
+def ill_plotino(d, S, img):
+    robe(d, S, 540, 1160, 440)
+    greek(d, S, 540, 470, 'ΠΛΩΤΙΝΟΣ', 58)
+def ill_tres_principios(d, S, img):
+    for y, r, lab in ((600, 70, 'ΤΟ ΕΝ'), (830, 55, 'ΝΟΥΣ'), (1030, 42, 'ΨΥΧΗ')):
+        glow(img, 400, y, r * 2, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+        d.ellipse(P(S, 400 - r, y - r, 400 + r, y + r), fill=(250, 236, 200)); greek(d, S, 680, y, lab, 50)
+    d.line(P(S, 400, 670, 400, 775), fill=GOLD, width=6 * S); d.line(P(S, 400, 885, 400, 988), fill=GOLD, width=6 * S)
+def ill_escalera_menos(d, S, img):
+    for k, (x, y, r) in enumerate(((300, 640, 80), (540, 820, 60), (780, 1000, 42))):
+        glow(img, x, y, r * 2, GOLD, S, 0.7 - k * 0.2); d = ImageDraw.Draw(img)
+        d.ellipse(P(S, x - r, y - r, x + r, y + r), fill=(250, 236, 200))
+    d.line(P(S, 220, 1120, 860, 1120), fill=DARK, width=6 * S)
+def ill_tres_iguales(d, S, img):
+    for x in (300, 540, 780): glow(img, x, 820, 120, GOLD, S, 0.7)
+    d = ImageDraw.Draw(img)
+    for x in (300, 540, 780): d.ellipse(P(S, x - 60, 760, x + 60, 880), fill=(250, 236, 200))
+    greek(d, S, 540, 1060, 'ΟΜΟΟΥΣΙΟΣ', 62)
+def ill_molde_roto(d, S, img):
+    d.polygon(P(S, 300, 640, 530, 640, 500, 1100, 300, 1100), fill=(120, 74, 50))
+    d.polygon(P(S, 570, 660, 790, 640, 790, 1100, 600, 1110), fill=(120, 74, 50))
+    glow(img, 545, 870, 90, GOLD, S, 0.8)
+
 ILL = {k[4:]: v for k, v in globals().items() if k.startswith('ill_')}
 
 # ---------- subtítulos karaoke ----------
