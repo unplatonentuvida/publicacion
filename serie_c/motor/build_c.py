@@ -46,6 +46,14 @@ R = {
    sc=[('terra','Lo escribió','plotino'),('terra','Para él,','tres_principios'),('terra','Cuando san','agustin_libro'),('terra','Pero hay','escalera_menos'),('terra','En sus concilios,','tres_iguales')],
    key=[('Tomaron el molde griego…','Tomaron el molde'),('y lo *rompieron*.','y lo rompieron.')], keystart='Tomaron el molde',
    q=['¿Se puede pensar a Dios', 'sin las palabras de los filósofos?'], q2='sin las'),
+ 'c33': dict(code='C·33', title=['«Muchos son los llamados…»', 'ya se decía en Grecia', '400 años antes de *Jesús*.'], ts=62, open='tirso_arco', pause='Llevar el',
+   sc=[('terra','Pero está','socrates_copa'),('terra','Sócrates cita','orfeo_lira'),('terra','muchos llevan','tirso_muchos'),('terra','Y Sócrates','fango_dioses'),('terra','Siglos después,','banquete')],
+   key=[('Llevar el bastón','Llevar el'),('no te hace','no te'),('*creyente*.','creyente.')], keystart='Llevar el',
+   q=['¿Cuántos llevan hoy el bastón', 'sin creer de verdad?'], q2='sin creer'),
+ 'p48': dict(code='P·48', kicker='Un Platón en tu vida', title=['*5.040* familias.', 'Ni una más,', 'ni una menos.'], ts=72, open='ciudad_5040', pause='Una ciudad',
+   sc=[('terra','Está en','leyes_libro'),('terra','Porque se','divisores'),('terra','Así se','tribus'),('terra','Y hay','factorial')],
+   key=[('Una ciudad justa','Una ciudad'),('empieza por un *número*','empieza por'),('que se deja repartir.','que se deja')], keystart='Una ciudad',
+   q=['¿Se puede gobernar bien', 'sin saber contar?'], q2='sin saber'),
 }
 reel = sys.argv[1]; r = R[reel]; d = f'/tmp/cser/{reel}'
 raw = json.load(open(f'{d}/raw.json')); toks = [w['text'] for w in raw]
@@ -70,6 +78,6 @@ dur = round(words[-1][2] + 1.3, 2)
 scenes.append(dict(type='closing', start=round(tq - 0.15, 3), lines=[
     dict(text=r['q'][0], t=tq, y=560, size=58, it=True, center=True), dict(text=r['q'][1], t=tq2, y=640, size=58, it=True, center=True),
     dict(text='Sigue esta cuenta,', t=tf, y=1060, size=64, it=True, center=True), dict(text='como haría Platón', t=tf, y=1140, size=64, it=True, center=True)]))
-spec = dict(kicker='El cristianismo antes de Cristo', code=r['code'], audio=f'{d}/voz_final.wav', duration=dur, words=words, scenes=scenes)
+spec = dict(kicker=r.get('kicker','El cristianismo antes de Cristo'), code=r['code'], audio=f'{d}/voz_final.wav', duration=dur, words=words, scenes=scenes)
 json.dump(spec, open(f'{d}/spec.json', 'w'), ensure_ascii=False)
 print(reel, 'dur', dur, 'cut', round(cut, 2), [s['start'] for s in scenes])

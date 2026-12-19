@@ -837,6 +837,74 @@ def ill_molde_roto(d, S, img):
     d.polygon(P(S, 570, 660, 790, 640, 790, 1100, 600, 1110), fill=(120, 74, 50))
     glow(img, 545, 870, 90, GOLD, S, 0.8)
 
+# C·33 tirso (Orfeo)
+def tirso(d, S, x, top, base, col=INK, gold=False):
+    d.line(P(S, x, top + 60, x, base), fill=col, width=12 * S)
+    c = GOLD if gold else (90, 110, 60)
+    d.ellipse(P(S, x - 34, top, x + 34, top + 90), fill=c)
+    for k in range(3): d.ellipse(P(S, x - 26 + k * 6, top + 90 + k * 40, x + 6 + k * 6, top + 110 + k * 40), fill=(90, 110, 60))
+def ill_tirso_arco(d, S, img):
+    glow(img, 540, 760, 160, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    for x in (240, 340, 440, 640, 740, 840): tirso(d, S, x, 820, 1300, INK)
+    tirso(d, S, 540, 700, 1300, INK, gold=True)
+def ill_orfeo_lira(d, S, img):
+    robe(d, S, 420, 1160, 420, hat=True)
+    d.arc(P(S, 560, 700, 760, 980), 200, 340, fill=GOLD, width=12 * S)
+    d.line(P(S, 580, 760, 600, 980), fill=GOLD, width=10 * S); d.line(P(S, 740, 760, 720, 980), fill=GOLD, width=10 * S)
+    d.line(P(S, 590, 980, 730, 980), fill=GOLD, width=10 * S)
+    for k in range(4): d.line(P(S, 620 + k * 26, 800, 620 + k * 26, 975), fill=CREAM, width=3 * S)
+    greek(d, S, 540, 520, 'ΟΡΦΕΥΣ', 58)
+def ill_tirso_muchos(d, S, img):
+    glow(img, 760, 800, 150, GOLD, S, 0.55); d = ImageDraw.Draw(img)
+    for x in (180, 290, 400, 510, 620, 870):
+        figure(d, S, x, 1160, 240); tirso(d, S, x + 50, 760, 1150)
+    figure(d, S, 750, 1160, 260, CREAM); tirso(d, S, 805, 700, 1150, CREAM, gold=True)
+    greek(d, S, 540, 520, 'ΘΥΡΣΟΣ', 58)
+def ill_fango_dioses(d, S, img):
+    glow(img, 760, 620, 170, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    column(d, S, 640, 520, 820); column(d, S, 880, 520, 820); d.rectangle(P(S, 600, 490, 920, 520), fill=INK)
+    figure(d, S, 760, 820, 220, CREAM)
+    d.ellipse(P(S, 120, 1040, 520, 1200), fill=(70, 48, 30))
+    figure(d, S, 260, 1130, 160, INK); figure(d, S, 380, 1140, 140, INK)
+    greek(d, S, 320, 880, 'ΒΟΡΒΟΡΟΣ', 46)
+def ill_banquete(d, S, img):
+    d.rectangle(P(S, 160, 960, 920, 1000), fill=INK); d.rectangle(P(S, 190, 1000, 220, 1160), fill=INK); d.rectangle(P(S, 860, 1000, 890, 1160), fill=INK)
+    for x in (230, 330, 430, 650, 750, 850): figure(d, S, x, 960, 200)
+    glow(img, 540, 860, 90, GOLD, S, 0.7); d = ImageDraw.Draw(img); figure(d, S, 540, 960, 210, CREAM)
+    greek(d, S, 540, 520, 'ΚΛΗΤΟΙ · ΕΚΛΕΚΤΟΙ', 46)
+# P·48 5.040
+def ill_ciudad_5040(d, S, img):
+    cx, cy, R = 540, 960, 330
+    glow(img, cx, cy, 120, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    d.ellipse(P(S, cx - R, cy - R, cx + R, cy + R), outline=INK, width=10 * S)
+    for k in range(12):
+        a = math.radians(k * 30); d.line(P(S, cx, cy, cx + R * math.cos(a), cy + R * math.sin(a)), fill=INK, width=5 * S)
+    d.ellipse(P(S, cx - 70, cy - 70, cx + 70, cy + 70), fill=INK)
+    for k in range(12):
+        a = math.radians(k * 30 + 15)
+        for r in (150, 210, 270): d.rectangle(P(S, cx + r * math.cos(a) - 9, cy + r * math.sin(a) - 9, cx + r * math.cos(a) + 9, cy + r * math.sin(a) + 9), fill=DARK)
+def ill_leyes_libro(d, S, img):
+    robe(d, S, 360, 1160, 400)
+    d.rectangle(P(S, 560, 760, 860, 960), fill=CREAM); d.rectangle(P(S, 560, 760, 860, 960), outline=INK, width=6 * S)
+    for k in range(5): d.line(P(S, 590, 795 + k * 34, 830, 795 + k * 34), fill=DARK, width=4 * S)
+    greek(d, S, 540, 520, 'ΝΟΜΟΙ', 60)
+def ill_divisores(d, S, img):
+    d.text((540 * S, 560 * S), '5.040', font=font(150 * S, w='SemiBold'), fill=INK, anchor='mm')
+    for k in range(10):
+        x = 230 + (k % 5) * 155; y = 820 + (k // 5) * 190
+        glow(img, x, y, 60, GOLD, S, 0.5); d = ImageDraw.Draw(img)
+        d.ellipse(P(S, x - 62, y - 62, x + 62, y + 62), outline=INK, width=5 * S)
+        d.text((x * S, y * S), str(k + 1), font=font(70 * S, w='SemiBold'), fill=INK, anchor='mm')
+def ill_tribus(d, S, img):
+    for k in range(12):
+        x = 210 + (k % 4) * 220; y = 520 + (k // 4) * 190
+        for j in range(3): figure(d, S, x - 50 + j * 50, y + 120, 110, INK if k != 5 else CREAM)
+    d.text((540 * S, 1080 * S), '12 × 420', font=font(80 * S, w='SemiBold'), fill=INK, anchor='mm')
+def ill_factorial(d, S, img):
+    glow(img, 540, 900, 260, GOLD, S, 0.45); d = ImageDraw.Draw(img)
+    d.text((540 * S, 760 * S), '1·2·3·4·5·6·7', font=font(96 * S, w='SemiBold'), fill=INK, anchor='mm')
+    d.text((540 * S, 960 * S), '= 5.040', font=font(130 * S, w='SemiBold'), fill=CREAM, anchor='mm')
+
 ILL = {k[4:]: v for k, v in globals().items() if k.startswith('ill_')}
 
 # ---------- subtítulos karaoke ----------
