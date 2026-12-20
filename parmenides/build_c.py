@@ -62,6 +62,10 @@ R = {
    sc=[('terra','Puedes señalar','raya'),('terra','Es la misma','agua_continua'),('terra','Aquí está','pregunta'),('terra','Parménides diría','parmenides'),('terra','Su rival','rival')],
    key=[('No es lo mismo continuo','No es lo'),('que *indivisible*.','que indivisible.')], keystart='No es lo',
    q=['¿El mundo es una sola cosa,', 'o muchas?'], q2='o muchas?'),
+ 'p49v2': dict(code='P·49', kicker='Un Platón en tu vida', title=['Parménides y la *piscina*.', 'Parte 1: ¿se puede partir', 'todo lo que existe?'], ts=66, open='piscina_arco', pause='Lo que es no',
+   sc=[('terra','Puedes señalar','piscina'),('terra','Si echas','agua_centro'),('terra','Necesitas un','tabique'),('terra','Ahora piensa','todo'),('terra','Y si dices','nada_hueco'),('terra','Por eso','parmenides')],
+   key=[('Lo que es','Lo que es no'),('no tiene *costuras*.','no tiene costuras.')], keystart='Lo que es no',
+   q=['¿Se puede partir la piscina', 'sin ningún tabique?'], q2='sin ningún'),
 }
 reel = sys.argv[1]; r = R[reel]; d = f'/tmp/cser/{reel}'
 raw = json.load(open(f'{d}/raw.json')); toks = [w['text'] for w in raw]
