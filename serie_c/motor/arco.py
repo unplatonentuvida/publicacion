@@ -905,6 +905,47 @@ def ill_factorial(d, S, img):
     d.text((540 * S, 760 * S), '1·2·3·4·5·6·7', font=font(96 * S, w='SemiBold'), fill=INK, anchor='mm')
     d.text((540 * S, 960 * S), '= 5.040', font=font(130 * S, w='SemiBold'), fill=CREAM, anchor='mm')
 
+# C·34 indulgencias
+def coin(d, S, cx, cy, r=34, col=GOLD):
+    d.ellipse(P(S, cx - r, cy - r, cx + r, cy + r), fill=col); d.ellipse(P(S, cx - r * 0.62, cy - r * 0.62, cx + r * 0.62, cy + r * 0.62), outline=DARK, width=3 * S)
+def scroll(d, S, cx, cy, w=200, h=60, col=CREAM):
+    d.rectangle(P(S, cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2), fill=col)
+    for s in (-1, 1): d.ellipse(P(S, cx + s * w / 2 - 18, cy - h / 2 - 6, cx + s * w / 2 + 18, cy + h / 2 + 6), fill=DARK)
+def ill_indulgencia_arco(d, S, img):
+    glow(img, 540, 900, 200, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    d.rectangle(P(S, 380, 1060, 700, 1300), fill=INK); d.rectangle(P(S, 360, 1020, 720, 1070), fill=INK)
+    d.rectangle(P(S, 500, 1036, 580, 1052), fill=GOLD)
+    for k, (x, y) in enumerate(((540, 940), (500, 820), (585, 720), (530, 610))): coin(d, S, x, y, 40 - k * 3)
+def ill_puerta_ricos(d, S, img):
+    for x in (560, 900): column(d, S, x, 520, 1160)
+    d.polygon(P(S, 500, 520, 960, 520, 730, 400), fill=INK)
+    glow(img, 730, 860, 130, GOLD, S, 0.55); d = ImageDraw.Draw(img)
+    d.rectangle(P(S, 650, 700, 810, 1160), fill=(70, 44, 28)); d.ellipse(P(S, 780, 920, 796, 936), fill=GOLD)
+    robe(d, S, 300, 1160, 380, staff=True); robe(d, S, 450, 1160, 360)
+    greek(d, S, 300, 600, 'ΑΓΥΡΤΑΙ', 50)
+def ill_libros_orfeo(d, S, img):
+    glow(img, 540, 900, 220, GOLD, S, 0.45); d = ImageDraw.Draw(img)
+    for k, (x, y) in enumerate(((440, 1180), (640, 1180), (540, 1110), (420, 1040), (660, 1040), (540, 970), (540, 1250))):
+        scroll(d, S, x, y, 220, 56)
+    greek(d, S, 540, 620, 'ΟΡΦΕΥΣ · ΜΟΥΣΑΙΟΣ', 52)
+def ill_sacrificio_monedas(d, S, img):
+    altar(d, S, 360, 1160); d = fire(d, S, img, 360, 950, 1.1)
+    robe(d, S, 760, 1160, 380, CREAM)
+    for k in range(5): coin(d, S, 620 - k * 30, 1130 - k * 20, 26)
+    greek(d, S, 540, 560, 'ΚΑΘΑΡΜΟΙ', 56)
+def ill_justo_sobra(d, S, img):
+    glow(img, 310, 760, 110, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    scales(d, S, 540, 620, 0.25, INK, '', 'ΔΙΚΗ')
+    for k in range(4): coin(d, S, 310, 780 - k * 22, 36)
+def ill_lutero_tesis(d, S, img):
+    d.rectangle(P(S, 560, 560, 900, 1160), fill=(70, 44, 28)); d.rectangle(P(S, 540, 540, 920, 570), fill=INK)
+    glow(img, 730, 820, 120, GOLD, S, 0.45); d = ImageDraw.Draw(img)
+    d.rectangle(P(S, 640, 680, 820, 940), fill=CREAM)
+    for k in range(6): d.line(P(S, 660, 715 + k * 34, 800, 715 + k * 34), fill=DARK, width=4 * S)
+    d.text((730 * S, 1010 * S), '95', font=font(80 * S, w='SemiBold'), fill=GOLD, anchor='mm')
+    robe(d, S, 330, 1160, 400)
+    greek(d, S, 330, 640, '1517', 58)
+
 ILL = {k[4:]: v for k, v in globals().items() if k.startswith('ill_')}
 
 # ---------- subtítulos karaoke ----------
