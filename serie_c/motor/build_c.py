@@ -54,6 +54,11 @@ R = {
    sc=[('terra','Unos sacerdotes','puerta_ricos'),('terra','Traían un','libros_orfeo'),('terra','Prometían que,','sacrificio_monedas'),('terra','A Platón no','justo_sobra'),('terra','Casi dos','lutero_tesis')],
    key=[('Si el perdón se compra,','Si el perdón'),('la justicia *sobra*.','la justicia')], keystart='Si el perdón',
    q=['¿Se puede comprar', 'el perdón?'], q2='el perdón?'),
+ 'c35': dict(code='C·35', title=['A Platón le faltaban', 'pocas *palabras*', 'para ser cristiano.'], ts=66, open='cumbre_patria', pause='Platón te enseña',
+   sc=[('terra','Lo escribió san','agustin_libro'),('terra','Si Platón','pocas_palabras'),('terra','Lo cuenta','cumbre_patria'),('terra','Pero no encuentran','sin_camino'),('terra','Para Agustín,','sube_baja')],
+   key=[('Platón te enseña adónde ir.','Platón te enseña'),('Agustín buscaba el *camino*.','Agustín buscaba')], keystart='Platón te enseña',
+   q=['¿Qué es más difícil: saber', 'adónde vas, o encontrar el camino?'], q2='adónde vas,',
+   close=('Guárdalo,', ['Guárdalo y envíaselo', 'a quien todavía lo esté buscando'])),
  'p48': dict(code='P·48', kicker='Un Platón en tu vida', title=['*5.040* familias.', 'Ni una más,', 'ni una menos.'], ts=72, open='ciudad_5040', pause='Una ciudad',
    sc=[('terra','Está en','leyes_libro'),('terra','Porque se','divisores'),('terra','Así se','tribus'),('terra','Y hay','factorial')],
    key=[('Una ciudad justa','Una ciudad'),('empieza por un *número*','empieza por'),('que se deja repartir.','que se deja')], keystart='Una ciudad',
@@ -77,11 +82,11 @@ for ty, a, ill in r['sc']:
 n = len(r['key']); ys = [900 - (n - 1) * 60 + k * 120 for k in range(n)]
 ks = st(find(r['keystart'], pi)) - 0.25
 scenes.append(dict(type='night_text', start=round(min(ks, cut), 3), lines=[dict(text=t, t=round(st(find(a, pi)) - 0.1, 3), y=ys[k], size=84 if '*' in t else 72) for k, (t, a) in enumerate(r['key'])]))
-tq = st(qi); tq2 = st(find(r['q2'], qi)); tf = st(find('Sigue esta', qi))
+tq = st(qi); tq2 = st(find(r['q2'], qi)); ca, cl = r.get('close', ('Sigue esta', ['Sigue esta cuenta,', 'como haría Platón'])); tf = st(find(ca, qi))
 dur = round(words[-1][2] + 1.3, 2)
 scenes.append(dict(type='closing', start=round(tq - 0.15, 3), lines=[
     dict(text=r['q'][0], t=tq, y=560, size=58, it=True, center=True), dict(text=r['q'][1], t=tq2, y=640, size=58, it=True, center=True),
-    dict(text='Sigue esta cuenta,', t=tf, y=1060, size=64, it=True, center=True), dict(text='como haría Platón', t=tf, y=1140, size=64, it=True, center=True)]))
+    dict(text=cl[0], t=tf, y=1060, size=64, it=True, center=True), dict(text=cl[1], t=tf, y=1140, size=64, it=True, center=True)]))
 spec = dict(kicker=r.get('kicker','El cristianismo antes de Cristo'), code=r['code'], audio=f'{d}/voz_final.wav', duration=dur, words=words, scenes=scenes)
 json.dump(spec, open(f'{d}/spec.json', 'w'), ensure_ascii=False)
 print(reel, 'dur', dur, 'cut', round(cut, 2), [s['start'] for s in scenes])

@@ -946,6 +946,34 @@ def ill_lutero_tesis(d, S, img):
     robe(d, S, 330, 1160, 400)
     greek(d, S, 330, 640, '1517', 58)
 
+# C·35 Agustín: pocas palabras, la patria y el camino
+def ill_pocas_palabras(d, S, img):
+    glow(img, 540, 860, 230, GOLD, S, 0.4); d = ImageDraw.Draw(img)
+    d.rectangle(P(S, 300, 640, 780, 1120), fill=CREAM)
+    for s in (-1, 1): d.ellipse(P(S, 540 + s * 240 - 22, 620, 540 + s * 240 + 22, 1140), fill=DARK)
+    for k in range(8):
+        y = 700 + k * 52; d.line(P(S, 350, y, 730, y), fill=DARK, width=5 * S)
+    for k in (2, 5):
+        y = 700 + k * 52; d.rectangle(P(S, 460, y - 16, 640, y + 16), fill=GOLD)
+    greek(d, S, 540, 540, 'PAUCIS MUTATIS VERBIS', 44)
+def ill_cumbre_patria(d, S, img):
+    glow(img, 820, 620, 170, GOLD, S, 0.7); d = ImageDraw.Draw(img)
+    for k, x in enumerate((760, 820, 880)):
+        d.rectangle(P(S, x - 22, 560 - k % 2 * 40, x + 22, 680), fill=CREAM)
+    d.polygon(P(S, 100, 1160, 560, 760, 760, 1160), fill=INK)
+    for x in (230, 300, 600, 660):
+        d.polygon(P(S, x - 40, 1100, x + 40, 1100, x, 960), fill=(60, 80, 50))
+    figure(d, S, 560, 770, 130, INK)
+    greek(d, S, 820, 440, 'PATRIA', 46)
+def ill_sin_camino(d, S, img):
+    glow(img, 860, 640, 140, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    d.polygon(P(S, 100, 1160, 100, 820, 420, 820, 460, 1160), fill=INK)
+    d.polygon(P(S, 980, 1160, 980, 760, 660, 760, 620, 1160), fill=INK)
+    figure(d, S, 300, 820, 140, CREAM)
+    for k in range(5): d.line(P(S, 420 + k * 50, 900 + k * 30, 450 + k * 50, 900 + k * 30), fill=GOLD, width=5 * S)
+    d.text((540 * S, 1060 * S), '?', font=font(140 * S, w='SemiBold'), fill=GOLD, anchor='mm')
+    greek(d, S, 540, 560, 'ITER', 56)
+
 ILL = {k[4:]: v for k, v in globals().items() if k.startswith('ill_')}
 
 # ---------- subtítulos karaoke ----------
