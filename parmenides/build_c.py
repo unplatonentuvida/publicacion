@@ -66,6 +66,10 @@ R = {
    sc=[('terra','Puedes señalar','piscina'),('terra','Si echas','agua_centro'),('terra','Necesitas un','tabique'),('terra','Ahora piensa','todo'),('terra','Y si dices','nada_hueco'),('terra','Por eso','parmenides')],
    key=[('Lo que es','Lo que es no'),('no tiene *costuras*.','no tiene costuras.')], keystart='Lo que es no',
    q=['¿Se puede partir la piscina', 'sin ningún tabique?'], q2='sin ningún'),
+ 'p49v3': dict(code='P·49', kicker='Un Platón en tu vida', title=['¿Sabes lo único con lo que', 'no puedes separar en dos', 'una *piscina*?'], ts=66, open='piscina_arco', pause='Lo que es no',
+   sc=[('terra','Échala en','agua_centro'),('terra','Para partirla','tabique'),('terra','Ahora haz','todo'),('terra','¿Y la','nada_hueco'),('terra','Parménides lo','parmenides')],
+   key=[('Lo que es','Lo que es no'),('no tiene *costuras*.','no tiene costuras.')], keystart='Lo que es no',
+   q=['¿Seguro?', 'Hay una manera de partirla'], q2='Hay una'),
 }
 reel = sys.argv[1]; r = R[reel]; d = f'/tmp/cser/{reel}'
 raw = json.load(open(f'{d}/raw.json')); toks = [w['text'] for w in raw]

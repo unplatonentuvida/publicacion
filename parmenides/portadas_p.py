@@ -18,5 +18,5 @@ def B(c, title, ill_name, name, sz=110, kk='Un Platón en tu vida'):
     kicker(im, kk); d = ImageDraw.Draw(im); code(d, c)
     center_lines(d, [title], 470, sz, 0)
     im.convert('RGB').save(OUT+name)
-A('P·49', ['Parménides:', '¿se puede *partir*', 'todo lo que existe?', 'Parte 1'], 'P49_portada.png')
-B('P·50', 'La *raya* · Parte 2', 'raya', 'P50_portada.png')
+A('P·49', ['¿Sabes lo único', 'con lo que no puedes', 'separar en dos', 'una *piscina*?'], 'P49_portada_v3.png')
+
