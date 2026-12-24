@@ -987,7 +987,7 @@ def _injusto(d, S, img, n, x=540):
     # n: 1 solo, 2 admiradores, 3 anillo, 4 monedas, 5 corona, 6 ofrendas
     robe(d, S, x, BASE, 430)
     if n >= 2: _fans(d, S, (x - 190, x + 190))
-    if n >= 3: d.ellipse(P(S, x - 26, 880, x + 26, 932), outline=GOLD, width=10 * S)
+    if n == 3: d.ellipse(P(S, x - 26, 880, x + 26, 932), outline=GOLD, width=10 * S)
     if n >= 4:
         for k in range(4): coin(d, S, x - 66 + k * 44, 1136 - (k % 2) * 26, 26)
     if n >= 5: crown(d, S, x, 712, 116)
@@ -1019,7 +1019,7 @@ def _pena(n):
     def f(d, S, img):
         d = ImageDraw.Draw(img); robe(d, S, 540, BASE, 520, col=CREAM)
         for k in range(4): d.line(P(S, 486 + k * 8, 850 + k * 62, 596 - k * 4, 820 + k * 62), fill=WINE, width=9 * S)
-        if n >= 2: _chain(d, S, 392, 690, 1064, INK)
+        if n == 2: _chain(d, S, 392, 690, 1064, INK)
         if n >= 3: d.rectangle(P(S, 474, 676, 606, 712), fill=INK)
     return f
 for _n in (1, 2, 3): globals()[f'ill_pena{_n}'] = _pena(_n)
