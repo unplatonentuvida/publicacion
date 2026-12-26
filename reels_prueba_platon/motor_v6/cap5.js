@@ -1,0 +1,11 @@
+// Capturas de la página con la respuesta real que eligió Jaime (texto de su captura). Uso: node cap5.js http://localhost:8123
+const {chromium}=require('playwright');const fs=require('fs');
+const A='[[P56,P115]]\nEmpieza por no dar por hecho que quien manda bien sabrá enseñar a mandar, ni que su hijo lo heredará con el apellido. De empresas no sé, pero sí de herederos. En el Protágoras, Sócrates cuenta que Pericles dio a sus hijos buenos maestros en todo, salvo en aquello en lo que él mismo era sabio, y andaban sueltos «como animales sagrados», por si se topaban solos con la virtud. Prepara, pues, al sucesor a propósito y con tiempo, y deja claro desde el principio qué debe quedar cuando te vayas. Y al elegirlo, recuerda lo que dice Sócrates en la República: el verdadero gobernante no mira su propio interés, sino el del gobernado. ¿Quién le enseñó a mandar al que manda ahora?';
+(async()=>{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:4,isMobile:true,hasTouch:true});
+await c.route('https://preguntale-a-platon.onrender.com/**',r=>r.request().url().endsWith('/pregunta')?r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-headers':'*'},body:r.request().method()=='OPTIONS'?'':JSON.stringify({texto:A})}):r.abort());
+const p=await c.newPage(),U=process.argv[2],Q='¿Cómo resolver bien la sucesión en una empresa?',box={};
+await p.goto(U+'/');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(3000);await p.fill('#pregunta',Q);box.campo=await p.locator('.pregunta').boundingBox();await p.screenshot({path:'home.png'});
+await p.click('.pregunta .btn');await p.waitForSelector('.cap');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(600);
+box.resp=await p.locator('.pl').last().locator('p').first().boundingBox();box.yo=await p.locator('.yo').last().boundingBox();await p.screenshot({path:'resp.png'});
+await p.locator('summary').first().click();await p.locator('.cap').first().evaluate(e=>e.scrollIntoView({block:'start'}));await p.waitForTimeout(300);await p.screenshot({path:'pasaje.png'});box.cap=await p.locator('.cap').boundingBox();
+fs.writeFileSync('box.json',JSON.stringify(box,null,1));console.log(JSON.stringify(box));await b.close()})()
