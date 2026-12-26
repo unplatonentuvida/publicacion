@@ -1065,6 +1065,180 @@ def _alma(n):
     return f
 for _n in (1, 2, 3): globals()[f'ill_alma{_n}'] = _alma(_n)
 
+# P·51 «El amor es hijo de la pobreza» y C·37 «Orfeo miró atrás»: escenas que crecen con cada frase
+SHADE = (120, 74, 50); LEAF = (74, 46, 28)
+def _heart(d, S, cx, cy, r, col=GOLD):
+    pts = [(cx + r * 16 * math.sin(a) ** 3 / 17, cy - r * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)) / 17) for a in [k * math.pi / 40 for k in range(80)]]
+    d.polygon([(a * S, b * S) for a, b in pts], fill=col)
+def _acostado(d, S, x0, x1, y, col=INK):
+    # figura tumbada con la cabeza a la izquierda
+    d.ellipse(P(S, x0, y - 92, x0 + 88, y - 4), fill=col)
+    d.polygon(P(S, x0 + 84, y - 86, x1, y - 46, x1, y, x0 + 84, y), fill=col)
+def _eros(d, S, x, base, h=400, alas=True, arco=True):
+    w = h * 0.34; ys = base - h * 0.72
+    if alas:
+        for s in (-1, 1): d.polygon(P(S, x + s * w * 0.2, ys, x + s * h * 0.46, ys - h * 0.26, x + s * h * 0.5, ys + h * 0.06, x + s * h * 0.36, ys + h * 0.26, x + s * w * 0.3, ys + h * 0.3), fill=GOLD)
+    for s in (-1, 1):  # piernas y pies descalzos
+        d.line(P(S, x + s * w * 0.22, base - h * 0.3, x + s * w * 0.22, base - 8), fill=CREAM, width=int(h * 0.06) * S)
+        d.ellipse(P(S, x + s * w * 0.22 - h * 0.03 - (h * 0.05 if s < 0 else 0), base - h * 0.05, x + s * w * 0.22 + h * 0.03 + (h * 0.05 if s > 0 else 0), base), fill=CREAM)
+    robe(d, S, x, base - h * 0.2, h * 0.8, col=CREAM)
+    if arco:
+        ax, ay, r = x + h * 0.36, base - h * 0.46, h * 0.26
+        _arm(d, S, x + w * 0.2, base - h * 0.62, ax + r * 0.75, ay, CREAM, 12)
+        d.arc(P(S, ax - r, ay - r, ax + r, ay + r), -70, 70, fill=INK, width=10 * S)
+        dx, dy = r * math.cos(math.radians(70)), r * math.sin(math.radians(70)); d.line(P(S, ax + dx, ay - dy, ax + dx, ay + dy), fill=INK, width=3 * S)
+        d.line(P(S, ax - r * 0.2, ay, ax + r * 1.35, ay), fill=INK, width=6 * S); d.polygon(P(S, ax + r * 1.6, ay, ax + r * 1.3, ay - 14, ax + r * 1.3, ay + 14), fill=INK)
+def _cuenco(d, S, cx, cy, r=46, col=INK): d.chord(P(S, cx - r, cy - r, cx + r, cy + r), 0, 180, fill=col)
+def _arbol(d, S, x, base, h=560):
+    d.polygon(P(S, x - 20, base, x + 24, base, x + 12, base - h * 0.6, x - 10, base - h * 0.6), fill=INK)
+    for a, b, r in ((-90, 0.62, 100), (90, 0.62, 100), (0, 0.8, 130), (-50, 0.9, 80), (60, 0.92, 80)): d.ellipse(P(S, x + a - r, base - h * b - r * 0.75, x + a + r, base - h * b + r * 0.75), fill=LEAF)
+def ill_eros_arco(d, S, img):
+    glow(img, 540, 960, 230, GOLD, S, 0.5); d = ImageDraw.Draw(img); floor(d, S, 1240); _eros(d, S, 500, 1240, 480)
+def _guirnalda(d, S, y, sag):
+    q = [(120 + 840 * k / 60, y + sag * math.sin(math.pi * k / 60)) for k in range(61)]
+    d.line([(a * S, b * S) for a, b in q], fill=DARK, width=5 * S)
+    for k, (a, b) in enumerate(q[::3]): d.ellipse(P(S, a - 17, b - 9 + (10 if k % 2 else -10), a + 17, b + 9 + (10 if k % 2 else -10)), fill=DARK)
+    for a, b in q[4::10]: d.ellipse(P(S, a - 13, b - 13, a + 13, b + 13), fill=CREAM); d.ellipse(P(S, a - 5, b - 5, a + 5, b + 5), fill=GOLD)
+def _mesa(d, S, n):
+    d.rectangle(P(S, 140, 960, 940, 996), fill=INK)
+    for x in (180, 900): d.rectangle(P(S, x - 14, 996, x + 14, 1160), fill=INK)
+    for x in (300, 420, 660, 780): d.polygon(P(S, x - 22, 916, x + 22, 916, x + 6, 942, x + 14, 960, x - 14, 960, x - 6, 942), fill=GOLD)
+def ill_fiesta1(d, S, img):
+    _guirnalda(d, S, 470, 90); _mesa(d, S, 0); amphora(d, S, 540, 960, 200)
+def ill_fiesta2(d, S, img):
+    _guirnalda(d, S, 400, 70)
+    glow(img, 540, 760, 150, GOLD, S, 0.6); d = ImageDraw.Draw(img)
+    for x in (210, 350, 730, 870): robe(d, S, x, 1130, 420, crown_=True)
+    robe(d, S, 540, 1130, 480, col=CREAM); _mesa(d, S, 0); greek(d, S, 540, 580, 'ΑΦΡΟΔΙΤΗ', 58)
+def ill_poros1(d, S, img):
+    robe(d, S, 480, BASE, 520); _arm(d, S, 520, 830, 660, 770, w=16)
+    d.polygon(P(S, 622, 690, 712, 690, 684, 750, 672, 760, 672, 800, 694, 812, 640, 812, 662, 800, 662, 760, 650, 750), fill=GOLD)
+    amphora(d, S, 830, BASE, 260)
+    for k in range(5): coin(d, S, 240 + k * 34, 1136 - (k % 2) * 28, 26)
+    greek(d, S, 480, 540, 'ΠΟΡΟΣ', 66)
+def _jardin(d, S, img, n):
+    _arbol(d, S, 830, BASE, 620); 
+    if n == 1:
+        for k in range(4): coin(d, S, 190 + k * 40, 1140, 22)
+    if n < 3: _acostado(d, S, 360, 740, BASE)
+    if n == 1: 
+        for k, z in enumerate((52, 66, 82)): d.text(((340 - k * 40) * S, (1010 - k * 80) * S), 'z', font=font(z * S, True), fill=DARK, anchor='mm')
+    if n == 2: robe(d, S, 230, BASE, 430, col=SHADE); _arm(d, S, 256, 900, 340, 980, SHADE, 12)
+    if n == 3: _acostado(d, S, 90, 410, BASE, SHADE); _acostado(d, S, 430, 760, BASE)
+def ill_poros2(d, S, img): _jardin(d, S, img, 1)
+def ill_penia3(d, S, img): _jardin(d, S, img, 2)
+def ill_penia4(d, S, img): 
+    d.pieslice(P(S, 190, 470, 310, 590), 0, 360, fill=GOLD); d.ellipse(P(S, 220, 455, 330, 565), fill=(196, 124, 82)); _jardin(d, S, img, 3)
+def _puerta(d, S, img, n):
+    glow(img, 740, 860, 210, GOLD, S, 0.7); d = ImageDraw.Draw(img)
+    column(d, S, 580, 520, BASE + 20); column(d, S, 900, 520, BASE + 20); d.rectangle(P(S, 520, 490, 960, 550), fill=INK); d.polygon(P(S, 520, 490, 960, 490, 740, 390), fill=INK)
+    for x in (690, 790): figure(d, S, x, BASE, 220, DARK)
+    robe(d, S, 300, BASE, 430, col=SHADE); _arm(d, S, 330, 900, 410, 930, SHADE, 13); _cuenco(d, S, 440, 920, 40)
+    if n >= 2: greek(d, S, 300, 630, 'ΠΕΝΙΑ', 66)
+def ill_penia1(d, S, img): _puerta(d, S, img, 1)
+def ill_penia2(d, S, img): _puerta(d, S, img, 2)
+def ill_eros1(d, S, img):
+    glow(img, 540, 930, 260, GOLD, S, 0.65); d = ImageDraw.Draw(img); _eros(d, S, 540, BASE, 400, arco=False); greek(d, S, 540, 600, 'ΕΡΩΣ', 74)
+def ill_eros2(d, S, img):
+    robe(d, S, 190, BASE, 480, col=SHADE); greek(d, S, 190, 610, 'ΠΕΝΙΑ', 50)
+    _eros(d, S, 540, BASE, 400, arco=False); _arm(d, S, 512, 910, 420, 960, CREAM, 12); _cuenco(d, S, 400, 950, 38)
+def ill_eros3(d, S, img):
+    robe(d, S, 190, BASE, 480, col=SHADE); greek(d, S, 190, 610, 'ΠΕΝΙΑ', 50); robe(d, S, 940, BASE, 480); greek(d, S, 940, 610, 'ΠΟΡΟΣ', 50)
+    _eros(d, S, 480, BASE, 410)
+def ill_desea1(d, S, img):
+    glow(img, 780, 620, 150, GOLD, S, 0.65); d = ImageDraw.Draw(img); robe(d, S, 380, BASE, 520); _arm(d, S, 420, 830, 640, 690, w=17); _heart(d, S, 780, 620, 78)
+def _tiene(d, S, img, n):
+    x = 420 if n == 2 else 540
+    glow(img, x, 860, 130, GOLD, S, 0.6); d = ImageDraw.Draw(img); robe(d, S, x, BASE, 540); _heart(d, S, x, 880, 50)
+    if n == 2:
+        cx = 800; d.rectangle(P(S, cx - 100, 700, cx + 100, 726), fill=INK); d.rectangle(P(S, cx - 100, 1134, cx + 100, 1160), fill=INK)
+        d.polygon(P(S, cx - 80, 726, cx + 80, 726, cx + 8, 930, cx + 80, 1134, cx - 80, 1134, cx - 8, 930), fill=CREAM)
+        d.polygon(P(S, cx - 46, 812, cx + 46, 812, cx + 5, 930, cx - 5, 930), fill=GOLD); d.line(P(S, cx, 930, cx, 1100), fill=GOLD, width=6 * S); d.polygon(P(S, cx - 70, 1134, cx + 70, 1134, cx, 1050), fill=GOLD)
+def ill_tiene1(d, S, img): _tiene(d, S, img, 1)
+def ill_tiene2(d, S, img): _tiene(d, S, img, 2)
+
+# --- C·37 Orfeo
+def _lira(d, S, cx, cy, s=1.0, col=GOLD):
+    d.chord(P(S, cx - 46 * s, cy + 20 * s, cx + 46 * s, cy + 92 * s), 0, 360, fill=col)
+    d.arc(P(S, cx - 74 * s, cy - 70 * s, cx + 6 * s, cy + 80 * s), 100, 250, fill=col, width=int(12 * s) * S)
+    d.arc(P(S, cx - 6 * s, cy - 70 * s, cx + 74 * s, cy + 80 * s), -70, 80, fill=col, width=int(12 * s) * S)
+    d.line(P(S, cx - 58 * s, cy - 44 * s, cx + 58 * s, cy - 44 * s), fill=col, width=int(10 * s) * S)
+    for k in (-1, 0, 1): d.line(P(S, cx + k * 16 * s, cy - 44 * s, cx + k * 16 * s, cy + 40 * s), fill=col, width=max(3, int(4 * s)) * S)
+def _orfeo(d, S, x, base, h=380, lado=1, lira=True, col=INK):
+    robe(d, S, x, base, h, col=col, hat=True)
+    if lira: _arm(d, S, x, base - h * 0.62, x + lado * h * 0.27, base - h * 0.5, col, 12); _lira(d, S, x + lado * h * 0.34, base - h * 0.55, h / 480)
+STY = lambda k: 1130 - k * 62
+def _escalera(d, S, img, luz=True):
+    if luz: glow(img, 1010, 590, 135, (250, 226, 170), S, 1.0)
+    d = ImageDraw.Draw(img); pts = [(0, 1200), (0, STY(0))]
+    for k in range(9): pts += [(k * 125 , STY(k)), ((k + 1) * 125, STY(k))]
+    pts += [(1125, 1200)]; d.polygon([(a * S, b * S) for a, b in pts], fill=(70, 40, 28)); return d
+def _paso(k): return k * 125 + 62, STY(k)
+def _sombra(img, S, x, base, h, a):
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); robe(ImageDraw.Draw(lay), S, x, base, h, col=CREAM); lay.putalpha(lay.split()[3].point(lambda v: int(v * a))); img.alpha_composite(lay); return ImageDraw.Draw(img)
+def ill_orfeo_arco(d, S, img):
+    glow(img, 850, 760, 170, (250, 226, 170), S, 0.8); d = ImageDraw.Draw(img); pts = [(100, 1340), (100, 1260)]
+    for k in range(7): pts += [(130 + k * 120, 1260 - k * 52), (250 + k * 120, 1260 - k * 52)]
+    pts += [(980, 1340)]; d.polygon([(a * S, b * S) for a, b in pts], fill=(70, 40, 28))
+    d = _sombra(img, S, 310, 1208, 330, 0.55); _orfeo(d, S, 670, 1052, 330, -1, lira=False); _arm(d, S, 660, 850, 540, 890, INK, 13)
+def ill_euridice(d, S, img):
+    glow(img, 540, 880, 190, GOLD, S, 0.4); d = ImageDraw.Draw(img); robe(d, S, 540, BASE, 500, col=CREAM); greek(d, S, 540, 560, 'ΕΥΡΥΔΙΚΗ', 62)
+    pts = [(680 + k * 5, 1120 + 24 * math.sin(k / 4.5)) for k in range(56)]
+    d.line([(a * S, b * S) for a, b in pts], fill=WINE, width=20 * S, joint='curve'); d.ellipse(P(S, 640, 1096, 700, 1136), fill=WINE); d.line(P(S, 644, 1116, 616, 1108), fill=WINE, width=5 * S)
+def ill_baja(d, S, img):
+    d = _escalera(d, S, img); x, y = _paso(4); _orfeo(d, S, x, y, 330, -1); greek(d, S, 200, 960, 'ΑΙΔΗΣ', 60)
+def _trono(d, S, img, n):
+    for x, c in ((760, INK), (920, SHADE)): robe(d, S, x, BASE - 60, 500, col=c, crown_=True)
+    d.rectangle(P(S, 660, BASE - 60, 1020, BASE), fill=DARK)
+    x = 210; _orfeo(d, S, x, BASE, 430)
+    for k, r in enumerate((90, 140, 190) if n < 2 else ()): d.arc(P(S, 356 - r, 920 - r, 356 + r, 920 + r), -32, 32, fill=GOLD, width=(9 - k * 2) * S)
+    if n >= 2: glow(img, 600, 960, 110, GOLD, S, 0.5); d = ImageDraw.Draw(img); robe(d, S, 600, BASE, 360, col=CREAM)
+def ill_hades1(d, S, img): _trono(d, S, img, 1)
+def ill_hades2(d, S, img): _trono(d, S, img, 2)
+def _sube(a, b, alfa=1.0, mira=False, ella=True):
+    def f(d, S, img):
+        d = _escalera(d, S, img); xe, ye = _paso(a); xo, yo = _paso(b)
+        if ella: d = _sombra(img, S, xe, ye, 330, alfa)
+        elif alfa:
+            for g in range(0, 360, 20): d.arc(P(S, xe - 90, ye - 330, xe + 90, ye), g, g + 9, fill=CREAM, width=5 * S)
+        _orfeo(d, S, xo, yo, 330, 1, lira=not mira)
+        if mira: _arm(d, S, xo - 8, yo - 205, xo - 125, yo - 165, INK, 13)
+    return f
+ill_sube1, ill_sube2, ill_mira1, ill_mira2, ill_vuelve = _sube(1, 3), _sube(3, 5), _sube(4, 6, 0.6, True), _sube(4, 6, 1, True, False), _sube(0, 6, 0, False, False)
+def ill_ensena(d, S, img):
+    glow(img, 540, 800, 200, GOLD, S, 0.45); d = ImageDraw.Draw(img); _orfeo(d, S, 510, BASE, 520); greek(d, S, 510, 480, 'ΟΡΦΕΥΣ', 60)
+    for x in (150, 280, 800, 930): robe(d, S, x, BASE, 270)
+def _alma_div(n):
+    def f(d, S, img):
+        y = 880 if n == 1 else 640
+        if n == 1: robe(d, S, 540, BASE, 540)
+        else: _acostado(d, S, 330, 780, BASE)
+        glow(img, 540, y, 130, GOLD, S, 0.8); d = ImageDraw.Draw(img); d.ellipse(P(S, 540 - 40, y - 40, 540 + 40, y + 40), fill=GOLD)
+        if n == 2:
+            for k in range(6): d.line(P(S, 540, 720 + k * 56, 540, 744 + k * 56), fill=GOLD, width=6 * S)
+        greek(d, S, 540, 530 if n == 1 else 500, 'ΨΥΧΗ', 66)
+    return f
+ill_alma_d1, ill_alma_d2 = _alma_div(1), _alma_div(2)
+def _oveja(d, S, x, base, s=1, m=1):
+    d.ellipse(P(S, x - 60 * s, base - 88 * s, x + 60 * s, base - 22 * s), fill=CREAM); d.ellipse(P(S, x + m * 74 * s - 26 * s, base - 104 * s, x + m * 74 * s + 26 * s, base - 62 * s), fill=INK)
+    for k in (-36, -14, 14, 36): d.line(P(S, x + k * s, base - 30 * s, x + k * s, base), fill=INK, width=8 * S)
+def _catacumba(n):
+    def f(d, S, img):
+        d.rectangle(P(S, 0, 400, W, 1166), fill=(96, 56, 38))
+        for y in (470, 700, 930):
+            for x in (24, 846): d.rounded_rectangle(P(S, x, y, x + 210, y + 150), radius=14 * S, fill=(52, 30, 20))
+        d.pieslice(P(S, 280, 430, 800, 950), 180, 360, fill=(214, 150, 104)); d.rectangle(P(S, 280, 688, 800, 1140), fill=(214, 150, 104))
+        glow(img, 540, 760, 170, GOLD, S, 0.55); d = ImageDraw.Draw(img)
+        if n >= 2: d.ellipse(P(S, 416, 566, 604, 754), outline=GOLD, width=12 * S)
+        _orfeo(d, S, 510, 1120, 480); _oveja(d, S, 340, 1130, 0.72); _oveja(d, S, 716, 1130, 0.75, -1)
+        if n >= 2: greek(d, S, 540, 512, 'ΧΡΙΣΤΟΣ', 54)
+    return f
+ill_catacumba1, ill_catacumba2 = _catacumba(1), _catacumba(2)
+def ill_cristo_baja(d, S, img):
+    d = _escalera(d, S, img); x, y = _paso(5); glow(img, x, y - 290, 90, GOLD, S, 0.7); d = ImageDraw.Draw(img)
+    d.ellipse(P(S, x - 66, y - 360, x + 66, y - 228), outline=GOLD, width=10 * S); robe(d, S, x, y, 330, col=CREAM)
+    for k in (0, 1, 2): a, b = _paso(k); robe(d, S, a, b, 220, col=INK); _arm(d, S, a + 14, b - 130, a + 66, b - 190, INK, 9)
+
 ILL = {k[4:]: v for k, v in globals().items() if k.startswith('ill_')}
 
 # ---------- subtítulos karaoke ----------
