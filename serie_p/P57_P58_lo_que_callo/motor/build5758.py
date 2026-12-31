@@ -128,15 +128,14 @@ def texto(*ls):
 def caja(o, y0, y1, a):
     if a > 0: lay = Image.new('RGBA', o.size, (0, 0, 0, 0)); ImageDraw.Draw(lay).rounded_rectangle((110, y0, 970, y1), radius=18, outline=GOLD + (int(255 * suave(a)),), width=4); o.alpha_composite(lay)
 def fin57(o, t):
-    ctext(o, 'Lo explico en', 520, 56); ctext(o, '«La silla que falta»', 620, 84, ap('«La silla', t)); ctext(o, 'capítulo 10', 710, 60, ap('capítulo', t)); q = ap('Comenta', t)
-    caja(o, 880, 1140, q); ctext(o, 'Comenta *CARTA*', 990, 104, q); ctext(o, 'y te mando la respuesta', 1085, 64, ap('y te mando', t))
+    q = ap('Comenta', t); caja(o, 740, 1060, q); ctext(o, 'Comenta *CARTA*', 880, 116, q); ctext(o, 'y te mando la respuesta', 990, 72, ap('y te mando', t))
 def fin58(o, t):
     cover(o, 540, 600, 430); ctext(o, 'Capítulo 9: «La escalera en un punto»', 1010, 50, ap('capítulo', t)); q = ap('Con tu', t)
     caja(o, 1070, 1380, q); ctext(o, 'Con tu *comentario*', 1165, 88, q); ctext(o, 'te regalamos parte del libro', 1250, 60, ap('te regalamos', t)); ctext(o, '«Platón y el gato»', 1335, 64, ap('«Platón', t))
 fin57.nosub = fin58.nosub = True
 if R == 'p57':
     SC = [(0, abre), (st('En la República'), terra('preguntan')), (st('Y el hombre'), terra('pasa')), (st('En una'), terra('carta')), (st('sobre lo'), terra('vacio')), (st('Dice que'), terra('convivir')), (st('hasta que'), terra('salta')),
-          (st('Una vez'), terra('leccion')), (st('Y cuentan'), terra('burla')), (st('¿Qué era?'), texto(('¿Qué *era*?', 900, 190, '¿Qué era?'))), (st('Lo explico'), fin57)]
+          (st('Una vez'), terra('leccion')), (st('Y cuentan'), terra('burla')), (st('¿Qué era?'), texto(('¿Qué *era*?', 900, 190, '¿Qué era?'))), (st('Comenta'), fin57)]
 else:
     SC = [(0, abre), (st('Sócrates solo'), terra('senala')), (st('El sol hace'), terra('cosas')), (st('El Bien hace'), terra('ideas')), (st('En la carta,'), terra('carta2')), (st('Y un día'), terra('leccion')), (st('La gente'), terra('esperan')), (st('Platón habló'), terra('numeros')),
           (st('Y acabó'), texto(('Y acabó diciendo que', 760, 76, 'Y acabó'), ('el Bien es el *Uno*', 910, 118, 'el Bien es'))), (st('No lo escondía.'), terra('deslumbra')), (st('Pero gracias'), terra('cosas')),

@@ -10,8 +10,6 @@ Una vez lo explicó en público. Unos se burlaron, y otros protestaron.
 
 Gracias a @filosofia.circadiana por el comentario que ha dado pie a este reel.
 
-📖 Lo explico en «La silla que falta», capítulo 10.
-
 ➕ Sigue esta cuenta, como haría Platón.
 
 #platón #sócrates #filosofía #cartaVII #conocimiento
