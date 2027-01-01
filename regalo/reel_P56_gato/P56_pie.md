@@ -6,7 +6,7 @@ Eso hace hoy una inteligencia artificial. Nunca ha visto un gato: ha visto fotos
 
 ¿La máquina sabe lo que es un gato, o solo acierta?
 
-🎁 Comenta GATO y te mando por privado el prólogo de «Platón y el gato». O léelo ya, gratis y sin dejar tu correo: unplatonentuvida.com/prologo
+🎁 Comenta GATO y te mando por privado el prólogo de «Platón y el gato».
 
 📖 Platón, República VII, 514a-517a
 

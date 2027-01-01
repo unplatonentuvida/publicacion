@@ -6,7 +6,7 @@ Hubo un cristianismo antes de Cristo. Le faltaban un nombre y un héroe.
 
 ¿Tú qué frase del Credo pondrías en boca de Jesús?
 
-🎁 Comenta CREDO y te mando por privado la introducción de «El cristianismo antes de Cristo». O léela ya, gratis y sin dejar tu correo: unplatonentuvida.com/introduccion
+🎁 Comenta CREDO y te mando por privado la introducción de «El cristianismo antes de Cristo».
 
 📩 Envíaselo a quien le apasione el origen del cristianismo.
 

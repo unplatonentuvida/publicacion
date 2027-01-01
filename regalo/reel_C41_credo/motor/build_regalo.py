@@ -4,7 +4,7 @@ R, MODE = sys.argv[1], (sys.argv[2:] or ['hoja'])[0]; sys.argv = ['x']
 exec(open('arco.py').read().split("if __name__")[0])
 T = f'/tmp/cser/{R}'; SP = 1.1
 WORDS = [[w, float(a) / SP, float(b) / SP] for w, a, b in (x.rsplit(' ', 2) for x in open('raw.txt').read().strip().split('|'))]
-CHUNKS = chunks(WORDS); dur = round(WORDS[-1][2] + 2.4, 2); ALL = set(range(len(WORDS)))
+CHUNKS = chunks(WORDS); dur = round(WORDS[-1][2] + 1.6, 2); ALL = set(range(len(WORDS)))
 def st(ph):
     p = ph.split()
     for i in range(len(WORDS)):
@@ -89,7 +89,6 @@ def credo(o, a):
 def fin(o, t):
     cover(o, 540, 640, 470); ImageDraw.Draw(o).rounded_rectangle((110, 1040, 970, 1270), radius=18, outline=GOLD, width=4)
     ctext(o, 'Comenta *' + ('GATO' if R == 'p56' else 'CREDO') + '*', 1142, 98); ctext(o, 'y te mando ' + ('el prólogo' if R == 'p56' else 'la introducción') + ' por privado', 1224, 54, ap('y te mando', t))
-    q = (t - WORDS[-1][2] + .2) / .3; ctext(o, 'O léelo ya, gratis, en' if R == 'p56' else 'O léela ya, gratis, en', 1375, 50, q); ctext(o, '*unplatonentuvida.com/' + ('prologo' if R == 'p56' else 'introduccion') + '*', 1455, 60, q)
 fin.nosub = True
 if R == 'p56':
     SC = [(0, abre), (st('Una máquina'), terra('fotos')), (st('y aprendió'), zoom), (st('Platón contó'), terra('platon_libro')), (st('Unos'), terra('cueva1')), (st('Les ponen'), terra('cueva2')),
