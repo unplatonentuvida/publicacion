@@ -14,4 +14,4 @@ Hubo un cristianismo antes de Cristo. Le faltaban un nombre y un héroe.
 
 #cristianismo #credo #platón #filosofía #historia
 
-LinkDM *008*
+LinkDM *015*
