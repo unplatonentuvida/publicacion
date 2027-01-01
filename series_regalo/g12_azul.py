@@ -10,12 +10,12 @@ for _ in range(34):
     EST[..., 0] = np.maximum(EST[..., 0], q * np.clip(r + .6 - np.hypot(yy - y, xx - x), 0, 1))
 def suave(z, n): k = np.ones(n) / n; return np.stack([np.convolve(np.pad(z[:, c], n // 2, 'edge'), k, 'valid') for c in range(3)], 1)
 from PIL import Image, ImageDraw, ImageFont
-_f = ImageFont.truetype('/tmp/font/x.ttf', 96); _f.set_variation_by_axes([600])
-_m = Image.new('L', (W, H), 0); ImageDraw.Draw(_m).text((96, 575), 'G·12', font=_f, fill=255, anchor='ls'); COD = np.asarray(_m, np.float32)[..., None] / 255
-def codigo(a, t):   # código a la izquierda, bajo el título (Jaime, 1-ene): a la derecha lo tapa Instagram
+_f = ImageFont.truetype('/tmp/font/x.ttf', 86); _f.set_variation_by_axes([600])
+_m = Image.new('L', (W, H), 0); ImageDraw.Draw(_m).text((44, 1524), 'G·12', font=_f, fill=255, anchor='ls'); COD = np.asarray(_m, np.float32)[..., None] / 255
+def codigo(a, t):   # código abajo a la izquierda, a un 20 % del final (Jaime, 1-ene)
     x0, x1, y0, y1 = 780, 1020, 380, 464; b = a.astype(np.float32); u = np.linspace(0, 1, x1 - x0)[None, :, None]
     b[y0:y1, x0:x1] = np.median(b[y0:y1, x0 - 20:x0], 1, keepdims=True) * (1 - u) + np.median(b[y0:y1, x1:x1 + 20], 1, keepdims=True) * u + rn.normal(0, 1.2, (y1 - y0, x1 - x0, 1))
-    v = min(1, max(0, (5.4 - t) / .4)); m = COD[490:600] * v * v * (3 - 2 * v); b[490:600] = b[490:600] * (1 - m) + np.array((214, 178, 106.)) * m
+    v = min(1, max(0, (5.4 - t) / .4)); m = COD[1440:1555] * v * v * (3 - 2 * v); b[1440:1555] = b[1440:1555] * (1 - m) + np.array((214, 178, 106.)) * m
     return b.clip(0, 255).astype('uint8')
 RUIDO = rn.normal(0, 1.2, (Y1 - Y0, W, 1))
 def azul(a):   # quita el arco, deja la noche entera y pasa los perros a crema
