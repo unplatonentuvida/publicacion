@@ -9,6 +9,14 @@ for _ in range(34):
     if 380 < y and 120 < x < 860: continue   # sin estrellas detrás de los perros
     EST[..., 0] = np.maximum(EST[..., 0], q * np.clip(r + .6 - np.hypot(yy - y, xx - x), 0, 1))
 def suave(z, n): k = np.ones(n) / n; return np.stack([np.convolve(np.pad(z[:, c], n // 2, 'edge'), k, 'valid') for c in range(3)], 1)
+from PIL import Image, ImageDraw, ImageFont
+_f = ImageFont.truetype('/tmp/font/x.ttf', 96); _f.set_variation_by_axes([600])
+_m = Image.new('L', (W, H), 0); ImageDraw.Draw(_m).text((96, 575), 'G·12', font=_f, fill=255, anchor='ls'); COD = np.asarray(_m, np.float32)[..., None] / 255
+def codigo(a, t):   # código a la izquierda, bajo el título (Jaime, 1-ene): a la derecha lo tapa Instagram
+    x0, x1, y0, y1 = 780, 1020, 380, 464; b = a.astype(np.float32); u = np.linspace(0, 1, x1 - x0)[None, :, None]
+    b[y0:y1, x0:x1] = np.median(b[y0:y1, x0 - 20:x0], 1, keepdims=True) * (1 - u) + np.median(b[y0:y1, x1:x1 + 20], 1, keepdims=True) * u + rn.normal(0, 1.2, (y1 - y0, x1 - x0, 1))
+    v = min(1, max(0, (5.4 - t) / .4)); m = COD[490:600] * v * v * (3 - 2 * v); b[490:600] = b[490:600] * (1 - m) + np.array((214, 178, 106.)) * m
+    return b.clip(0, 255).astype('uint8')
 RUIDO = rn.normal(0, 1.2, (Y1 - Y0, W, 1))
 def azul(a):   # quita el arco, deja la noche entera y pasa los perros a crema
     b = a[Y0:Y1].astype(np.float32); u = np.linspace(0, 1, Y1 - Y0)[:, None, None]
@@ -25,7 +33,7 @@ while True:
     if len(d) < NB: break
     a = np.frombuffer(d, np.uint8).reshape(H, W, 3).copy(); m = a[1700, :40].mean()
     m = a[1700, :40, 0].mean(); ref = m if ref is None else ref
-    if fin is None and m < ref + 6: ult = azul(a); a = ult
+    if fin is None and m < ref + 6: ult = azul(a); ult = codigo(ult, k / 30) if k < 165 else ult; a = ult
     else:
         if fin is None: fin = k; print('cambio de escena', k / 30)
         u = min(1, (k - fin + 1) / 8)
